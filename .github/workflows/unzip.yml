@@ -1,0 +1,46 @@
+name: Unzip website
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract SEO files
+        run: |
+          set -e
+          if [ ! -f shandar-card-deploy.zip ]; then echo "No zip found"; exit 0; fi
+          cp index.html /tmp/keep_index.html
+          cp CNAME /tmp/keep_CNAME
+          cp manifest.json /tmp/keep_manifest.json
+          unzip -o shandar-card-deploy.zip
+          if [ ! -f googleed17f3a8d2bd9864.html ]; then
+            for d in */; do
+              if [ -f "$d/googleed17f3a8d2bd9864.html" ]; then cp "$d/googleed17f3a8d2bd9864.html" .; cp "$d/sitemap.xml" .; cp "$d/robots.txt" .; if [ -d "$d/images" ]; then cp -r "$d/images/." images/; fi; rm -rf "$d"; break; fi
+            done
+          fi
+          cp /tmp/keep_index.html index.html
+          cp /tmp/keep_CNAME CNAME
+          cp /tmp/keep_manifest.json manifest.json
+          echo "SEO files:"
+          ls -lh googleed17f3a8d2bd9864.html sitemap.xml robots.txt
+          wc -c googleed17f3a8d2bd9864.html
+          cat googleed17f3a8d2bd9864.html
+          grep -F "google-site-verification: googleed17f3a8d2bd9864.html" googleed17f3a8d2bd9864.html
+          test -f sitemap.xml
+          test -f robots.txt
+          ls images | wc -l
+          grep -F "images/asset-57.png" index.html
+          grep -F "923333741607" index.html
+          rm -f shandar-card-deploy.zip
+          rm -rf .github
+      - name: Commit SEO files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add SEO files" || echo "Nothing to commit"
+          git push
