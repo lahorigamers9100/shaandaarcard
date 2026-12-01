@@ -1,0 +1,20 @@
+name: Cleanup deploy files
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove temporary deploy files
+        run: |
+          rm -f shandar-card-deploy.zip
+          rm -f .github/workflows/unzip-deploy.yml .github/workflows/cleanup.yml
+          git config user.name "lahorigamers9100"
+          git config user.email "lahorigamers9100@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Remove temporary deploy files" || echo "Nothing to commit"
+          git push
