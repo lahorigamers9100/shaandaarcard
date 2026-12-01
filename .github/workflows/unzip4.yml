@@ -1,0 +1,41 @@
+name: Unzip website
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract full SEO website
+        run: |
+          set -e
+          if [ ! -f shandar-card-deploy.zip ]; then echo "No zip found"; exit 0; fi
+          cp CNAME /tmp/keep_CNAME
+          cp manifest.json /tmp/keep_manifest.json
+          unzip -o shandar-card-deploy.zip
+          for d in */; do
+            if [ -f "$d/index.html" ] && [ -f "$d/sitemap.xml" ]; then cp -r "$d". .; rm -rf "$d"; break; fi
+          done
+          cp /tmp/keep_CNAME CNAME
+          cp /tmp/keep_manifest.json manifest.json
+          echo "Checks:"
+          test -f index.html
+          test -f googleed17f3a8d2bd9864.html
+          test -f sitemap.xml
+          test -f robots.txt
+          ls images | wc -l
+          for p in bid-boxes umrah-tabarruk-gift-sets umrah-tabarruk-price shadi-cards-lahore birth-announcement-boxes mehndi-bid-boxes wholesale-bid-boxes hajj-umrah-gift-sets; do test -f "$p/index.html"; echo "$p OK"; done
+          grep -c "<url>" sitemap.xml
+          grep -F "POPULAR PAGES" index.html || echo "NOTE: POPULAR PAGES not found"
+          rm -f shandar-card-deploy.zip
+          rm -rf .github
+      - name: Commit full SEO website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add full SEO version with 8 landing pages" || echo "Nothing to commit"
+          git push
