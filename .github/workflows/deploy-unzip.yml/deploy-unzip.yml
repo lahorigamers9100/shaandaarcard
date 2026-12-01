@@ -1,0 +1,20 @@
+name: Unzip deploy package
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip deploy package
+        run: unzip -o shandar-card-deploy.zip
+      - name: Commit extracted site
+        run: |
+          git config user.name "lahorigamers9100"
+          git config user.email "lahorigamers9100@gmail.com"
+          git add -A
+          git status --short | head -50
+          git commit -m "Deploy updated Shaandaar Card site" || echo "Nothing to commit"
+          git push
