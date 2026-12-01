@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shaandaarcard.com/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://shaandaarcard.com/bid-boxes/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shaandaarcard.com/umrah-tabarruk-gift-sets/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shaandaarcard.com/umrah-tabarruk-price/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shaandaarcard.com/shadi-cards-lahore/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shaandaarcard.com/birth-announcement-boxes/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shaandaarcard.com/mehndi-bid-boxes/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shaandaarcard.com/wholesale-bid-boxes/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shaandaarcard.com/hajj-umrah-gift-sets/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://shaandaarcard.com/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-61.jpg</image:loc><image:title>Shaandaar Card</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/bid-boxes/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-38.jpg</image:loc><image:title>bid-boxes/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/umrah-tabarruk-gift-sets/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-54.jpg</image:loc><image:title>umrah-tabarruk-gift-sets/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/umrah-tabarruk-price/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-53.jpg</image:loc><image:title>umrah-tabarruk-price/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/shadi-cards-lahore/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-43.jpg</image:loc><image:title>shadi-cards-lahore/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/birth-announcement-boxes/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-30.jpg</image:loc><image:title>birth-announcement-boxes/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/mehndi-bid-boxes/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-37.jpg</image:loc><image:title>mehndi-bid-boxes/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/wholesale-bid-boxes/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-36.jpg</image:loc><image:title>wholesale-bid-boxes/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/hajj-umrah-gift-sets/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-60.jpg</image:loc><image:title>hajj-umrah-gift-sets/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/guides/nikkah-bid-box-mein-kya-daalte-hain/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-38.jpg</image:loc><image:title>guides/nikkah-bid-box-mein-kya-daalte-hain/</image:title></image:image></url>
+  <url><loc>https://shaandaarcard.com/about/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://shaandaarcard.com/images/asset-59.jpg</image:loc><image:title>about/</image:title></image:image></url>
 </urlset>
