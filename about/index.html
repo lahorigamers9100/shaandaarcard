@@ -195,16 +195,24 @@
 
   footer{background:var(--choc-deep);color:#EBDCBB;padding:2.2rem 0 1.6rem;margin-top:.5rem}
   .foot-flex{display:flex;flex-wrap:wrap;gap:1.4rem 2.6rem;justify-content:space-between;align-items:flex-start}
-  footer .f-logo{width:92px;background:rgba(248,244,231,.94);border-radius:14px;padding:.4rem}
+  footer .f-logo{width:92px;height:92px;object-fit:contain;flex:none;background:rgba(248,244,231,.94);border-radius:14px;padding:.4rem}
   footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
   footer a{color:#EBDCBB;text-decoration:none;font-size:.95rem}
   footer a:hover{color:var(--gold-soft)}
   .foot-bottom{border-top:1px solid rgba(217,179,106,.3);margin-top:1.6rem;padding-top:1rem;font-size:.86rem;color:rgba(235,220,187,.72);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:space-between}
   @media (prefers-reduced-motion: reduce){ *,*::before,*::after{transition-duration:.01ms !important} html{scroll-behavior:auto} }
+
+  /* cookie consent banner */
+  .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--choc-deep);color:#F8EFDB;padding:.9rem 1rem;display:none;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+  .cookie-banner.show{display:flex}
+  .cookie-banner p{flex:1;min-width:220px;font-size:.9rem;margin:0}
+  .cookie-banner a{color:var(--gold-soft)}
+  .cookie-banner .btn{min-height:2.4rem;padding:.5rem 1.2rem;font-size:.9rem}
+  .cookie-banner .btn.ghost{background:transparent;color:#F8EFDB;border-color:rgba(248,239,219,.5)}
 </style>
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Shaandaar Card kya bechta hai?", "acceptedAnswer": {"@type": "Answer", "text": "Shadi cards, nikkah bid boxes, Umrah Tabarruk gift sets aur birth announcement boxes — sab custom name printing ke saath."}}, {"@type": "Question", "name": "Order kaise karein?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp (+92 333 3741607) par design pasand karein aur apne naam aur tafseel bhejein. Design proof approve karne ke baad order print ho jayega."}}, {"@type": "Question", "name": "Delivery kahan hoti hai aur payment kaise hoti hai?", "acceptedAnswer": {"@type": "Answer", "text": "Delivery poore Pakistan mein hoti hai aur payment Cash on Delivery hai. Koi online payment ki zaroorat nahi."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Shaandaar Card kya bechta hai?", "acceptedAnswer": {"@type": "Answer", "text": "Shadi cards, nikkah bid boxes, Umrah Tabarruk gift sets aur birth announcement boxes — sab custom name printing ke saath."}}, {"@type": "Question", "name": "Order kaise karein?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp (+92 333 3741607) par design pasand karein aur apne naam aur tafseel bhejein. Design proof approve karne ke baad order print ho jayega."}}, {"@type": "Question", "name": "Delivery kahan hoti hai aur payment kaise hoti hai?", "acceptedAnswer": {"@type": "Answer", "text": "Delivery poore Pakistan mein hoti hai aur payment Cash on Delivery hai. Koi online payment ki zaroorat nahi."}}, {"@type": "Question", "name": "Minimum order kitna hai?", "acceptedAnswer": {"@type": "Answer", "text": "Bid boxes ka minimum order sirf 20 pieces hai — chhoti taqreeb ke liye bhi kaafi hai."}}, {"@type": "Question", "name": "Kya design proof milta hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ji haan — printing se pehle design proof WhatsApp par bheja jata hai, aur aap ki approval ke baghair kuch print nahi hota."}}]}
 </script>
 
 <script type="application/ld+json">
@@ -273,11 +281,21 @@
     <p>WhatsApp par — koi account ya online payment nahi</p>
   </div>
   <div class="wrap"><div class="faq"><div class="faq-item"><p>Order sirf WhatsApp par hota hai: design pasand karein, apne naam aur tafseel bhejein, design proof approve karein, aur order print ho jayega. Payment Cash on Delivery hai — poore Pakistan mein delivery hoti hai. Koi account banane ya online payment karne ki zaroorat nahi.</p></div><div class="faq-item"><p>Minimum order bid boxes ke liye sirf 20 pieces hai — jabke zyada tar sellers 50 ya 100 boxes mangte hain. Is liye chhoti shadi ya chhoti family ke liye bhi order karna asaan hai.</p></div></div></div>
-  <div class="band" id="faq">
+    <div class="band">
+    <h2>Shaandaar Card <em>Kyun?</em></h2>
+    <p>Chhoti order bhi, poori personalisation bhi</p>
+  </div>
+  <div class="wrap"><div class="faq"><div class="faq-item"><p>Zyada tar sellers ka minimum order 50 ya 100 boxes hota hai — Shaandaar Card par bid boxes ka minimum order sirf 20 pieces hai. Is liye chhoti nikkah, ghar ki taqreeb ya chhoti family ke liye bhi order karna asaan hai.</p></div><div class="faq-item"><p>Printing se pehle aap ko design proof WhatsApp par bheja jata hai — aap ki approval ke baghair kuch print nahi hota. Har product par naam print hota hai: dulha-dulhan ke naam, family ka naam, ya baby ka naam aur birth date.</p></div><div class="faq-item"><p>Birth announcement boxes bhi milte hain — baby boy aur baby girl dono ke liye, Rs. 3,200 per 20-piece pack se. Aur Umrah Tabarruk gift sets Rs. 190 se shuru hote hain — gift bag, tin box aur Zamzam bottle ke saath.</p></div></div></div>
+  <div class="band">
+    <h2>Order Karne Se Pehle <em>Kya Tayyar Rakhein?</em></h2>
+    <p>Naam, date aur quantity — bas ye teen cheezein</p>
+  </div>
+  <div class="wrap"><div class="faq"><div class="faq-item"><p>Order karne se pehle ye teen cheezein tayyar rakhein: naam (jaisa print karwana hai — spelling ek dafa dekh kar bhejein), taqreeb ki date, aur kitne pieces chahiye — 20, 50 ya 100. Design pasand karne ke baad WhatsApp par ye tafseel bhejein; design proof milega, approve karein, aur order print ho jayega.</p></div><div class="faq-item"><p>Order WhatsApp par confirm hota hai — koi account ya online payment ki zaroorat nahi. Payment Cash on Delivery hai, poore Pakistan mein delivery hoti hai.</p></div></div></div>
+<div class="band" id="faq">
     <h2>Frequently Asked <em>Questions</em></h2>
     <p>Aksar puche gaye sawal</p>
   </div>
-  <div class="wrap"><div class="faq"><div class="faq-item"><h3>Shaandaar Card kya bechta hai?</h3><p>Shadi cards, nikkah bid boxes, Umrah Tabarruk gift sets aur birth announcement boxes — sab custom name printing ke saath.</p></div><div class="faq-item"><h3>Order kaise karein?</h3><p>WhatsApp (+92 333 3741607) par design pasand karein aur apne naam aur tafseel bhejein. Design proof approve karne ke baad order print ho jayega.</p></div><div class="faq-item"><h3>Delivery kahan hoti hai aur payment kaise hoti hai?</h3><p>Delivery poore Pakistan mein hoti hai aur payment Cash on Delivery hai. Koi online payment ki zaroorat nahi.</p></div></div></div>
+  <div class="wrap"><div class="faq"><div class="faq-item"><h3>Shaandaar Card kya bechta hai?</h3><p>Shadi cards, nikkah bid boxes, Umrah Tabarruk gift sets aur birth announcement boxes — sab custom name printing ke saath.</p></div><div class="faq-item"><h3>Order kaise karein?</h3><p>WhatsApp (+92 333 3741607) par design pasand karein aur apne naam aur tafseel bhejein. Design proof approve karne ke baad order print ho jayega.</p></div><div class="faq-item"><h3>Delivery kahan hoti hai aur payment kaise hoti hai?</h3><p>Delivery poore Pakistan mein hoti hai aur payment Cash on Delivery hai. Koi online payment ki zaroorat nahi.</p></div><div class="faq-item"><h3>Minimum order kitna hai?</h3><p>Bid boxes ka minimum order sirf 20 pieces hai — chhoti taqreeb ke liye bhi kaafi hai.</p></div><div class="faq-item"><h3>Kya design proof milta hai?</h3><p>Ji haan — printing se pehle design proof WhatsApp par bheja jata hai, aur aap ki approval ke baghair kuch print nahi hota.</p></div></div></div>
   <div class="band" id="order">
     <h2>Order on <em>WhatsApp</em></h2>
     <p>Apna order WhatsApp par bhejein — +92 333 3741607 · Cash on Delivery available all over Pakistan</p>
@@ -303,10 +321,20 @@
     </div>
     <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(235,220,187,.25);display:flex;flex-wrap:wrap;gap:.35rem 1.2rem"><span style="color:#D9B36A;font-weight:600;font-size:.85rem;letter-spacing:.12em">POPULAR PAGES:</span><a href="/umrah-tabarruk-gift-sets/">Umrah Gift Sets</a><a href="/umrah-tabarruk-price/">Umrah Prices</a><a href="/shadi-cards-lahore/">Shadi Cards Lahore</a><a href="/birth-announcement-boxes/">Birth Announcement</a><a href="/barat-bid-boxes/">Barat Bid Boxes</a><a href="/wholesale-bid-boxes/">Wholesale Bid Boxes</a><a href="/simple-bid-boxes/">Bid Boxes</a><a href="/hajj-umrah-gift-sets/">Hajj & Umrah Sets</a><a href="/guides/nikkah-bid-box-mein-kya-daalte-hain/">Bid Box Guide</a><a href="/about/">About</a><a href="/">Home</a></div>
     <div class="foot-bottom">
+      <span><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms-conditions/">Terms &amp; Conditions</a></span>
       <span>© 2026 Shaandaar Card — Shadi Card • Bid Box • Tabarruk</span>
       <span>Prices in PKR · Single pieces &amp; bulk packs · COD available</span>
     </div>
   </div>
 </footer>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+  <p>Ye website sirf zaroori cookies use karti hai — aap ki pasand save karne ke liye. Mazeed janiye: <a href="/privacy-policy/">Privacy Policy</a></p>
+  <button class="btn" id="cookieAccept" type="button">Accept</button>
+  <button class="btn ghost" id="cookieDecline" type="button">Decline</button>
+</div>
+<script>
+(function(){try{var k="sc-cookie-consent";if(localStorage.getItem(k))return;var b=document.getElementById("cookieBanner");if(!b)return;b.classList.add("show");var done=function(v){try{localStorage.setItem(k,v)}catch(e){}b.classList.remove("show")};document.getElementById("cookieAccept").addEventListener("click",function(){done("accepted")});document.getElementById("cookieDecline").addEventListener("click",function(){done("declined")});}catch(e){}})();
+</script>
 </body>
 </html>

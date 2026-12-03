@@ -195,12 +195,27 @@
 
   footer{background:var(--choc-deep);color:#EBDCBB;padding:2.2rem 0 1.6rem;margin-top:.5rem}
   .foot-flex{display:flex;flex-wrap:wrap;gap:1.4rem 2.6rem;justify-content:space-between;align-items:flex-start}
-  footer .f-logo{width:92px;background:rgba(248,244,231,.94);border-radius:14px;padding:.4rem}
+  footer .f-logo{width:92px;height:92px;object-fit:contain;flex:none;background:rgba(248,244,231,.94);border-radius:14px;padding:.4rem}
   footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
   footer a{color:#EBDCBB;text-decoration:none;font-size:.95rem}
   footer a:hover{color:var(--gold-soft)}
   .foot-bottom{border-top:1px solid rgba(217,179,106,.3);margin-top:1.6rem;padding-top:1rem;font-size:.86rem;color:rgba(235,220,187,.72);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:space-between}
   @media (prefers-reduced-motion: reduce){ *,*::before,*::after{transition-duration:.01ms !important} html{scroll-behavior:auto} }
+
+  /* cookie consent banner */
+  .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--choc-deep);color:#F8EFDB;padding:.9rem 1rem;display:none;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+  .cookie-banner.show{display:flex}
+  .cookie-banner p{flex:1;min-width:220px;font-size:.9rem;margin:0}
+  .cookie-banner a{color:var(--gold-soft)}
+  .cookie-banner .btn{min-height:2.4rem;padding:.5rem 1.2rem;font-size:.9rem}
+  .cookie-banner .btn.ghost{background:transparent;color:#F8EFDB;border-color:rgba(248,239,219,.5)}
+
+  /* new-designs grid — all items side by side, no vertical stack */
+  .item-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.4rem 0 .4rem}
+  @media (max-width:900px){ .item-grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:640px){ .item-grid{grid-template-columns:repeat(2,1fr);gap:.7rem} }
+  a.prod{text-decoration:none;color:inherit}
+  .prod .add-btn{display:block;text-align:center}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hajj gift set ki price kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "Rs. 190 se shuru — Gift Set 1 Rs. 190, Set 17 Rs. 310, bara Gift 12×8 Rs. 400. Bulk packs Rs. 190 per piece."}}, {"@type": "Question", "name": "Set mein kya kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "Gift bag, 3-inch tin box aur Zamzam bottle — har piece par family ka naam print hota hai."}}, {"@type": "Question", "name": "Kya 'Hajj Mubarak' likh kar print ho sakta hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ji haan — 'Hajj Mubarak' ya 'Umrah Mubarak' naam ke saath print karwaya ja sakta hai."}}, {"@type": "Question", "name": "Bulk order par price kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "Bulk packs Rs. 190 per piece hain — 20 pieces Rs. 3,800, 100 pieces Rs. 19,000."}}, {"@type": "Question", "name": "Kya Cash on Delivery available hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ji haan — poore Pakistan mein Cash on Delivery available hai. Order WhatsApp par confirm hota hai."}}]}
@@ -312,6 +327,12 @@
     </div>
   </div>
   <div class="band">
+    <h2>Hajj Tabarruk — <em>New Design</em></h2>
+    <p>Personalised Hajj Tabarruk gift set — naam print ke saath</p>
+  </div>
+  <div class="wrap"><div class="item-grid">
+<a class="prod" href="/hajj-umrah-gift-sets/black-gold-kaaba-set/"><div class="p-img"><picture><source type="image/webp" srcset="/images/black-gold-kaaba-set-480.webp 480w, /images/black-gold-kaaba-set.webp 900w" sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 25vw" /><img src="/images/black-gold-kaaba-set.jpg" alt="Hajj Tabarruk Set — Black &amp; Gold Kaaba" width="900" height="862" loading="lazy" /></picture><span class="badge">Customise</span></div><div class="p-body"><span class="p-cat">Hajj Tabarruk</span><h3>Black &amp; Gold Kaaba</h3><p class="p-note">Gift bag + tin box + Zamzam bottle · Names printed</p><div class="p-price"><span class="now">Price on WhatsApp</span><span class="per">Gift bag + tin box + Zamzam bottle</span></div><span class="add-btn">View Design &rarr;</span></div></a>  </div></div>
+  <div class="band">
     <h2>Hajj Ya Umrah — <em>Dono Ke Liye</em></h2>
     <p>Hajj Mubarak aur Umrah Mubarak sets</p>
   </div>
@@ -378,10 +399,20 @@
     </div>
     <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(235,220,187,.25);display:flex;flex-wrap:wrap;gap:.35rem 1.2rem"><span style="color:#D9B36A;font-weight:600;font-size:.85rem;letter-spacing:.12em">POPULAR PAGES:</span><a href="/bid-boxes/">Nikkah Bid Boxes</a><a href="/umrah-tabarruk-gift-sets/">Umrah Gift Sets</a><a href="/umrah-tabarruk-price/">Umrah Prices</a><a href="/shadi-cards-lahore/">Shadi Cards Lahore</a><a href="/birth-announcement-boxes/">Birth Announcement</a><a href="/barat-bid-boxes/">Barat Bid Boxes</a><a href="/wholesale-bid-boxes/">Wholesale Bid Boxes</a><a href="/simple-bid-boxes/">Bid Boxes</a><a href="/guides/nikkah-bid-box-mein-kya-daalte-hain/">Bid Box Guide</a><a href="/about/">About</a><a href="/">Home</a></div>
     <div class="foot-bottom">
+      <span><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms-conditions/">Terms &amp; Conditions</a></span>
       <span>© 2026 Shaandaar Card — Shadi Card • Bid Box • Tabarruk</span>
       <span>Prices in PKR · Single pieces &amp; bulk packs · COD available</span>
     </div>
   </div>
 </footer>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+  <p>Ye website sirf zaroori cookies use karti hai — aap ki pasand save karne ke liye. Mazeed janiye: <a href="/privacy-policy/">Privacy Policy</a></p>
+  <button class="btn" id="cookieAccept" type="button">Accept</button>
+  <button class="btn ghost" id="cookieDecline" type="button">Decline</button>
+</div>
+<script>
+(function(){try{var k="sc-cookie-consent";if(localStorage.getItem(k))return;var b=document.getElementById("cookieBanner");if(!b)return;b.classList.add("show");var done=function(v){try{localStorage.setItem(k,v)}catch(e){}b.classList.remove("show")};document.getElementById("cookieAccept").addEventListener("click",function(){done("accepted")});document.getElementById("cookieDecline").addEventListener("click",function(){done("declined")});}catch(e){}})();
+</script>
 </body>
 </html>
