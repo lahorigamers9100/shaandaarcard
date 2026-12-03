@@ -173,10 +173,6 @@
 
   /* order area */
   .order-panel{max-width:680px;margin:1.5rem auto 2.6rem}
-  .wa-form .order-summary{grid-column:1 / -1;border-top:1px solid var(--line);margin-top:.35rem;padding-top:1.1rem}
-  .wa-form .order-summary h4{font-size:1.15rem;margin-bottom:.7rem}
-  .wa-form .order-summary h4 em{font-style:italic;color:var(--orange)}
-  .wa-form .copy-btn{grid-column:1 / -1}
   .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:1.4rem}
   .panel h3{font-size:1.3rem;margin-bottom:.9rem}
   .panel h3 em{font-style:italic;color:var(--orange)}
@@ -192,15 +188,6 @@
   .wa-form .err{grid-column:1 / -1;color:#B3261E;font-size:.9rem;font-weight:500;display:none}
   .wa-form .err.show{display:block}
   .wa-note{font-size:.88rem;color:var(--ink-soft);margin-top:.8rem}
-  .d-item{display:flex;gap:.7rem;border:1px solid var(--line);border-radius:13px;padding:.65rem;margin-bottom:.6rem;background:var(--cream)}
-  .d-item img{width:50px;height:50px;border-radius:9px;object-fit:cover;flex:none}
-  .d-item .di-name{font-weight:600;font-size:.93rem;line-height:1.3}
-  .d-item .di-meta{font-size:.82rem;color:var(--ink-soft)}
-  .d-item .di-price{font-weight:600;color:var(--orange-deep);white-space:nowrap;font-size:.93rem}
-  .d-item .di-rm{border:none;background:none;color:var(--orange-deep);font-size:.82rem;padding:.15rem;min-height:1.8rem}
-  .d-empty{color:var(--ink-soft);text-align:center;padding:1.4rem 0}
-  .d-total{display:flex;justify-content:space-between;font-family:"Playfair Display",serif;font-size:1.22rem;margin:.6rem 0 .3rem}
-  .copy-btn{width:100%;margin-top:.5rem;border:1.5px solid rgba(78,52,46,.35);background:transparent;color:var(--choc);border-radius:999px;padding:.65rem;font-weight:600;min-height:2.7rem}
   .toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,16px);z-index:120;background:var(--choc);color:#F8EFDB;padding:.65rem 1.2rem;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -456,18 +443,11 @@
           <div><label for="lfDate">Event Date (optional)</label><input type="text" id="lfDate" placeholder="e.g. 25 December 2026" /></div>
           <div class="full"><label for="lfNames">Names to Print (optional)</label><input type="text" id="lfNames" placeholder="e.g. Ali &amp; Fatima — or the baby's / family's name" /></div>
           <div class="full"><label for="lfMsg">Anything Else? (optional)</label><textarea id="lfMsg" placeholder="Colours, design ideas, delivery address…"></textarea></div>
-          <p class="err" id="lfError">Please fill in your name, WhatsApp number and city — then tap Send Order on WhatsApp.</p>
-          <div class="order-summary">
-            <h4>Your <em>order list</em></h4>
-            <div id="drawerBody"></div>
-            <div class="d-total"><span>Total</span><span id="drawerTotal">Rs. 0</span></div>
-            <p style="font-size:.84rem;color:var(--ink-soft);margin-bottom:.6rem" id="drawerNote">Prices of quote items are confirmed on WhatsApp.</p>
-          </div>
+          <p class="err" id="lfError">Please fill in your name, WhatsApp number and city — then Submit opens your WhatsApp chat.</p>
           <button type="submit" class="wa-submit">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.22-.08-.39-.12-.55.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.68.31-.24.25-.93.91-.93 2.27 0 1.36.99 2.67 1.13 2.85.14.19 1.95 2.98 4.73 4.18.66.29 1.18.46 1.58.58.66.21 1.27.18 1.74.11.53-.08 1.62-.66 2.07-1.51.45-.85.45-1.58.31-1.73-.13-.16-.23-.21-.48-.34z"/></svg>
-            Send Order on WhatsApp
+            Submit &amp; Continue on WhatsApp
           </button>
-          <button type="button" class="copy-btn" id="copyOrder">Copy Order</button>
         </form>
         <p class="wa-note">No account, no online payment — Cash on Delivery. Free design proof on WhatsApp before printing; nothing prints without your approval.</p>
     </div>
@@ -693,23 +673,10 @@
     vp.addEventListener("touchcancel", function(){ dragging = false; swiped = false; });
   });
 
-  /* ---------- order list ---------- */
+  /* ---------- order list (kept for the WhatsApp message only — no on-page display) ---------- */
   var order = [];
-  var drawerBody = document.getElementById("drawerBody");
   function orderTotal(){ return order.reduce(function(s,i){ return s + (i.price || 0); }, 0); }
-  function hasQuote(){ return order.some(function(i){ return i.price === null; }); }
-  function renderOrder(){
-    document.getElementById("drawerTotal").textContent = fmt(orderTotal()) + (hasQuote() ? " + quote items" : "");
-    document.getElementById("drawerNote").style.display = hasQuote() ? "block" : "none";
-    if (!order.length){
-      drawerBody.innerHTML = '<p class="d-empty">Your order list is empty.<br />Add products from the slideshows above — then send the whole order on WhatsApp in one tap.</p>';
-    } else {
-      drawerBody.innerHTML = order.map(function(i, ix){
-        return '<div class="d-item"><img src="' + i.img + '" alt="" width="50" height="50" loading="lazy" /><div style="flex:1"><div class="di-name">' + i.name + '</div><div class="di-meta">' + i.detail + '</div><button type="button" class="di-rm" data-rm="' + ix + '">Remove</button></div><div class="di-price">' + (i.price === null ? "Quote" : fmt(i.price)) + "</div></div>";
-      }).join("");
-    }
-  }
-  /* One order message, built from the form fields + the order list — used by both Send and Copy. */
+  /* One order message, built from the form fields + the order list (items added from the slideshows) — used by the WhatsApp submit. */
   function buildOrderMessage(){
     var name = document.getElementById("lfName").value.trim();
     var phone = document.getElementById("lfPhone").value.trim();
@@ -754,17 +721,7 @@
       else { order.push(line); showToast("Added: " + p.name); }
       ab.classList.add("added"); ab.textContent = "✓ Added";
       setTimeout(function(){ ab.classList.remove("added"); ab.textContent = "Add to Order List"; }, 1600);
-      renderOrder();
     }
-  });
-  drawerBody.addEventListener("click", function(e){
-    var rm = e.target.closest("[data-rm]");
-    if (rm){ order.splice(parseInt(rm.getAttribute("data-rm"), 10), 1); renderOrder(); }
-  });
-  document.getElementById("copyOrder").addEventListener("click", function(){
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(buildOrderMessage()).then(function(){ showToast("Order copied — paste it anywhere"); }, function(){ showToast("Copy failed — please use the WhatsApp button"); });
-    } else { showToast("Copy failed — please use the WhatsApp button"); }
   });
   var toastTimer;
   function showToast(msg){
@@ -799,7 +756,6 @@
     });
   }
 
-  renderOrder();
 })();
 </script>
 
