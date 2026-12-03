@@ -4,26 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Shadi cards, Nikkah bid boxes (Rs. 150/pc, min order 20) &amp; Umrah Tabarruk gift sets from Rs. 190 in Lahore. Custom name printing, COD all over Pakistan." />
+<meta name="description" content="Shadi cards, Nikkah bid boxes (Rs. 150/pc, min order 20) &amp; Umrah Tabarruk gift sets from Rs. 190 in Pakistan. Custom name printing, COD all over Pakistan." />
 <link rel="canonical" href="https://shaandaarcard.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Shadi Cards, Bid Boxes, Umrah Sets Lahore | Shaandaar Card" />
-<meta property="og:description" content="Shadi cards, Nikkah bid boxes &amp; Umrah Tabarruk gift sets in Lahore — custom name printing, Cash on Delivery all over Pakistan." />
+<meta property="og:description" content="Shadi cards, Nikkah bid boxes &amp; Umrah Tabarruk gift sets in Pakistan — custom name printing, Cash on Delivery all over Pakistan." />
 <meta property="og:url" content="https://shaandaarcard.com/" />
 <meta property="og:image" content="https://shaandaarcard.com/images/asset-61.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Shadi Cards, Bid Boxes, Umrah Sets Lahore | Shaandaar Card" />
-<meta name="twitter:description" content="Shadi cards, Nikkah bid boxes (Rs. 150/pc, min order 20) &amp; Umrah Tabarruk gift sets from Rs. 190 in Lahore. Custom name printing, COD all over Pakistan." />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Bid box ki minimum order quantity kya hai?","acceptedAnswer":{"@type":"Answer","text":"Sirf 20 pieces. Nikkah bid boxes Rs. 3,000 per 20-piece pack se shuru hote hain — yani Rs. 150 per piece."}},
-{"@type":"Question","name":"Umrah Tabarruk gift set ki price kya hai?","acceptedAnswer":{"@type":"Answer","text":"Single set Rs. 190 se shuru hota hai, aur bulk packs bhi Rs. 190 per piece hain. Har set mein gift bag, tin box aur Zamzam bottle hoti hai, aap ke naam ke saath."}},
-{"@type":"Question","name":"Kya Cash on Delivery (COD) available hai?","acceptedAnswer":{"@type":"Answer","text":"Ji haan — poore Pakistan mein Cash on Delivery available hai. Order WhatsApp par confirm hota hai."}},
-{"@type":"Question","name":"Kya apna naam ya date print karwa sakte hain?","acceptedAnswer":{"@type":"Answer","text":"Ji haan — dulha-dulhan ya family ka naam aur date har design par print hoti hai. Printing se pehle design proof WhatsApp par bheja jata hai."}},
-{"@type":"Question","name":"Shadi card ki price kya hai?","acceptedAnswer":{"@type":"Answer","text":"Shadi cards ki price design aur quantity par hoti hai — WhatsApp par free quote mil jata hai."}},
-{"@type":"Question","name":"Order kaise karein?","acceptedAnswer":{"@type":"Answer","text":"Neeche order form bharein — aap ka order tayyar likha hua WhatsApp par khul jayega. Koi account ya online payment ki zaroorat nahi."}}
-]}
-</script>
+<meta name="twitter:description" content="Shadi cards, Nikkah bid boxes (Rs. 150/pc, min order 20) &amp; Umrah Tabarruk gift sets from Rs. 190 in Pakistan. Custom name printing, COD all over Pakistan." />
 <link rel="icon" type="image/png" href="images/asset-57.png" />
   <link rel="apple-touch-icon" href="images/asset-57.png" />
 <title>Shadi Cards, Bid Boxes, Umrah Sets Lahore | Shaandaar Card</title>
@@ -61,15 +51,20 @@
   .faq-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;box-shadow:var(--shadow-sm)}
   .faq-item h3{font-family:"Jost",system-ui,sans-serif;font-size:1.02rem;font-weight:600}
   .faq-item p{color:var(--ink-soft);font-size:.97rem;margin-top:.25rem}
-  .reviews{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.7rem}
+  /* reviews — auto-moving carousel (like other websites) */
+  .reviews-carousel{overflow:hidden;position:relative}
+  .reviews-carousel::before,.reviews-carousel::after{content:"";position:absolute;top:0;bottom:0;width:2.2rem;z-index:2;pointer-events:none}
+  .reviews-carousel::before{left:0;background:linear-gradient(to right,var(--cream),transparent)}
+  .reviews-carousel::after{right:0;background:linear-gradient(to left,var(--cream),transparent)}
+  .reviews-track{display:flex;width:max-content;animation:reviews-scroll 48s linear infinite}
+  .reviews-carousel:hover .reviews-track{animation-play-state:paused}
+  @keyframes reviews-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.reviews-track{animation:none}}
+  .review-card{flex:0 0 340px;margin-right:.7rem;display:flex;flex-direction:column}
+  @media (max-width:560px){ .review-card{flex-basis:280px} }
   .review-card p{color:var(--choc);font-size:.98rem}
-  .review-by{margin-top:.5rem;font-size:.85rem;font-weight:600;color:var(--orange-deep)}
-  .price-table{width:100%;max-width:640px;margin:.9rem auto 0;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);font-size:.95rem}
-  .price-table th,.price-table td{padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
-  .price-table th{background:var(--choc);color:#F3E7CE;font-weight:600}
-  .price-table tr:last-child td{border-bottom:none}
-  .price-table td:last-child,.price-table th:last-child{text-align:right}
-  .min-order{display:inline-block;margin-top:.6rem;background:var(--orange);color:#FFF8EC;font-weight:600;font-size:.9rem;padding:.4rem 1rem;border-radius:999px}
+  .review-by{margin-top:auto;padding-top:.5rem;font-size:.85rem;font-weight:600;color:var(--orange-deep);display:flex;align-items:center;gap:.4rem}
+  .verified-badge{display:inline-grid;place-items:center;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--orange);color:#fff;font-size:.75rem;line-height:1;flex:none}
 
   /* header */
   .topbar{background:var(--choc);color:#F3E7CE;font-size:.84rem;text-align:center;padding:.45rem 1rem}
@@ -112,20 +107,6 @@
   .band .from{display:inline-block;margin-top:.55rem;background:rgba(248,244,231,.12);border:1px solid rgba(217,179,106,.5);border-radius:999px;padding:.3rem .95rem;font-size:.9rem;font-weight:600}
   .band .from b{color:var(--gold-soft)}
 
-  /* slideshow */
-  .slider{padding:1.4rem 0 .4rem}
-  .viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-touch-callout:none}
-  .viewport::-webkit-scrollbar{display:none}
-  .viewport img{-webkit-user-drag:none;user-select:none}
-  .track{display:flex;gap:.9rem;padding:.2rem .1rem .8rem}
-  .slide{scroll-snap-align:start;flex:0 0 calc((100% - 1.8rem)/3)}
-  @media (max-width:900px){ .slide{flex-basis:calc((100% - .9rem)/2.15)} }
-  @media (max-width:560px){ .slide{flex-basis:calc((100% - .9rem)/2.06)} }
-  .controls{display:flex;align-items:center;justify-content:center;gap:1.1rem;padding:.15rem 0 .4rem}
-  .arrow{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(78,52,46,.35);background:var(--paper);color:var(--choc);font-size:1.15rem;display:grid;place-items:center;transition:border-color .2s,color .2s}
-  .arrow:hover{border-color:var(--orange);color:var(--orange-deep)}
-  .arrow:disabled{opacity:.35;cursor:default}
-  .counter{font-weight:600;color:var(--ink-soft);min-width:3.6rem;text-align:center;font-size:.95rem}
 
   /* product card */
   .prod{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;height:100%}
@@ -143,25 +124,26 @@
   .prod .p-price .now{font-size:1.16rem;font-weight:600;font-family:"Playfair Display",serif;color:var(--choc)}
   .prod .p-price .was{color:var(--ink-soft);text-decoration:line-through;font-size:.88rem;margin-left:.35rem}
   .prod .p-price .per{display:block;font-size:.8rem;color:var(--ink-soft)}
+  .prod-link{display:block;height:100%;text-decoration:none;color:inherit}
+  .prod-link .prod{height:100%}
+  .d-item{display:flex;gap:.7rem;border:1px solid var(--line);border-radius:13px;padding:.65rem;margin-bottom:.6rem;background:var(--cream)}
+  .d-item img{width:50px;height:50px;border-radius:9px;object-fit:cover;flex:none}
+  .d-item .di-name{font-weight:600;font-size:.93rem;line-height:1.3}
+  .d-item .di-meta{font-size:.82rem;color:var(--ink-soft)}
+  .d-item .di-price{font-weight:600;color:var(--orange-deep);white-space:nowrap;font-size:.93rem}
+  .d-item .di-rm{border:none;background:none;color:var(--orange-deep);font-size:.82rem;padding:.15rem;min-height:1.8rem}
+  .d-empty{color:var(--ink-soft);text-align:center;padding:1.4rem 0}
+  .d-total{display:flex;justify-content:space-between;font-family:"Playfair Display",serif;font-size:1.22rem;margin:.6rem 0 .3rem}
   .add-btn{margin-top:.65rem;width:100%;border:none;border-radius:11px;background:var(--choc);color:#F8EFDB;font-weight:600;font-size:.95rem;padding:.65rem;min-height:2.6rem;transition:background .2s}
   .add-btn:hover{background:var(--orange)} .add-btn.added{background:var(--gold)}
 
-  /* single piece / bulk pack choice on priced cards */
-  .opts{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.5rem}
-  .opt{border:1.5px solid var(--line);background:var(--cream);border-radius:10px;padding:.42rem .3rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;color:var(--choc);min-height:2.9rem;transition:border-color .2s,background .2s}
-  .opt span{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--ink-soft)}
-  .opt b{font-size:.95rem;font-family:"Playfair Display",serif;font-weight:700}
-  .opt.is-on{border-color:var(--orange);background:#FBEEDC;box-shadow:inset 0 0 0 1px var(--orange)}
-  .opt.is-on span{color:var(--orange-deep)}
+  /* front page: five category fronts, static grid — no sliders */
+  .fronts{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;padding:1.4rem 0 .2rem}
+  @media (max-width:900px){ .fronts{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:640px){ .fronts{grid-template-columns:repeat(2,1fr)} }
+  .view-all{display:block;text-align:center;margin-top:.65rem;width:100%;border-radius:11px;background:var(--choc);color:#F8EFDB;font-weight:600;font-size:.95rem;padding:.65rem;min-height:2.6rem;line-height:1.4}
 
-  /* collection cards (Explore) */
-  .col-slide{text-decoration:none}
-  .col-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:.55rem;box-shadow:var(--shadow-sm);height:100%}
-  .col-card img{height:210px;width:100%;object-fit:cover;border-radius:16px}
-  @media (max-width:560px){ .col-card img{height:150px} }
-  .col-name{text-align:center;font-family:"Playfair Display",serif;font-weight:700;font-size:1.08rem;color:var(--choc);padding:.75rem .4rem .15rem;line-height:1.25}
-  .col-sub{text-align:center;color:var(--orange-deep);font-weight:600;font-size:.86rem;padding-bottom:.7rem}
-  .col-sub::after{content:" →";color:var(--orange)}
+
 
   /* how it works — compact */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;padding:1.4rem 0 .2rem}
@@ -228,11 +210,11 @@
     </a>
     <nav aria-label="Main">
       <a href="#collections">Collections</a>
-      <a href="#umrah">Umrah</a>
-      <a href="#shadi">Shadi Cards</a>
-      <a href="#bid">Bid Boxes</a>
-      <a href="#baby">Baby</a>
-      <a href="#designs">Designs</a>
+      <a href="umrah-tabarruk-gift-sets/">Umrah</a>
+      <a href="shadi-cards-lahore/">Shadi Cards</a>
+      <a href="bid-boxes/">Bid Boxes</a>
+      <a href="birth-announcement-boxes/">Baby</a>
+      <a href="hajj-umrah-gift-sets/">Hajj</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
     <a class="btn small" href="#order">Order on WhatsApp</a>
@@ -240,11 +222,11 @@
   <div class="mobile-menu" id="mobileMenu">
     <div class="wrap">
       <a href="#collections">Explore Our Collections</a>
-      <a href="#umrah">1 · Hajj &amp; Umrah Tabarruk — from Rs. 190</a>
-      <a href="#shadi">2 · Shadi Cards — Wedding Invitations</a>
-      <a href="#bid">3 · Bid Boxes — Nikkah</a>
-      <a href="#baby">4 · Baby Birth Announcement</a>
-      <a href="#designs">5 · Designs — price on WhatsApp</a>
+      <a href="umrah-tabarruk-gift-sets/">1 · Hajj &amp; Umrah Tabarruk — from Rs. 190</a>
+      <a href="shadi-cards-lahore/">2 · Shadi Cards — Wedding Invitations</a>
+      <a href="bid-boxes/">3 · Bid Boxes — Nikkah</a>
+      <a href="birth-announcement-boxes/">4 · Baby Birth Announcement</a>
+      <a href="hajj-umrah-gift-sets/">5 · Hajj Tabarruk — from Rs. 190</a>
       <a href="#order">Order on WhatsApp</a>
     </div>
   </div>
@@ -256,9 +238,9 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="kicker">Premium Packaging • Lahore, Pakistan</span>
-        <h1>Shadi Cards, Nikkah Bid Boxes &amp; <em>Umrah Tabarruk Gift Sets</em> in Lahore</h1>
-        <p class="lede">Umrah Tabarruk sets, wedding cards, Nikkah bid boxes and baby announcement boxes — with your names printed on every design. Slide through each collection below and order in a minute.</p>
+        <span class="kicker">Premium Packaging • COD All Pakistan</span>
+        <h1>Shadi Cards, Nikkah Bid Boxes &amp; <em>Umrah Tabarruk Gift Sets</em> in Pakistan</h1>
+        <p class="lede">Umrah Tabarruk sets, wedding cards, Nikkah bid boxes and baby announcement boxes — with your names printed on every design. Choose a collection below — every design, price and detail is on its own page, and ordering takes a minute.</p>
         <div class="hero-cta">
           <a class="btn" href="#collections">Explore Collections ↓</a>
           <a class="btn ghost" href="#order">Order on WhatsApp</a>
@@ -266,12 +248,25 @@
         <div class="chips">
           <span class="chip">From <b>Rs. 190</b> / set</span>
           <span class="chip"><b>Best Seller</b> · Umrah Gift Set 1</span>
-          <span class="chip"><b>COD</b> available</span>
+          <span class="chip"><b>COD</b> All Pakistan</span>
         </div>
       </div>
       <picture><source type="image/webp" srcset="images/asset-61-480.webp 480w, images/asset-61.webp 675w" sizes="(max-width: 860px) 100vw, 50vw" /><img class="hero-img" src="images/asset-61.jpg" alt="Umrah Tabarruk gift sets — gift bags, Zamzam bottles, tin boxes and Kaaba pouches"  width="675" height="900" fetchpriority="high" /></picture>
     </div>
   </div>
+
+  <!-- COLLECTIONS — front page: five category fronts, static grid, no sliders -->
+  <div class="band" id="collections">
+    <h2>Explore Our <em>Collections</em></h2>
+    <p>Apni category chunein — us page par saari designs, prices aur poori detail milegi</p>
+  </div>
+  <div class="wrap"><div class="fronts">
+    <a class="prod-link" href="umrah-tabarruk-gift-sets/"><article class="prod"><div class="p-img"><picture><source type="image/webp" srcset="images/asset-54-480.webp 480w, images/asset-54.webp 750w" sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 20vw" /><img src="images/asset-54.jpg" alt="Premium Umrah Tabaruk Gift Set 1" loading="lazy" /></picture><span class="badge">Best Seller</span></div><div class="p-body"><span class="p-cat">Umrah Tabarruk</span><h3>Premium Umrah Tabaruk Gift Set 1</h3><div class="p-price"><span class="now">Rs. 190</span><span class="per">per set</span></div><span class="view-all">View All Umrah Sets →</span></div></article></a>
+    <a class="prod-link" href="shadi-cards-lahore/"><article class="prod"><div class="p-img"><picture><source type="image/webp" srcset="images/asset-43-480.webp 480w, images/asset-43.webp 750w" sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 20vw" /><img src="images/asset-43.jpg" alt="Gold Foil Wedding Invitation" loading="lazy" /></picture><span class="badge goldb">Luxury</span></div><div class="p-body"><span class="p-cat">Wedding Invitation</span><h3>Gold Foil Wedding Invitation</h3><div class="p-price"><span class="now">Price on WhatsApp</span></div><span class="view-all">View All Shadi Cards →</span></div></article></a>
+    <a class="prod-link" href="bid-boxes/"><article class="prod"><div class="p-img"><picture><source type="image/webp" srcset="images/asset-38-480.webp 480w, images/asset-38.webp 750w" sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 20vw" /><img src="images/asset-38.jpg" alt="BB 030 — Personalized Wedding Favor Bid Box" loading="lazy" /></picture></div><div class="p-body"><span class="p-cat">Nikkah Bid Box</span><h3>BB 030 — Personalized Wedding Favor Bid Box</h3><div class="p-price"><span class="now">Rs. 150</span><span class="per">per piece</span></div><span class="view-all">View All Bid Boxes →</span></div></article></a>
+    <a class="prod-link" href="birth-announcement-boxes/"><article class="prod"><div class="p-img"><picture><source type="image/webp" srcset="images/asset-25-480.webp 480w, images/asset-25.webp 750w" sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 20vw" /><img src="images/asset-25.jpg" alt="Baby Boy Announcement Box — BB-102" loading="lazy" /></picture></div><div class="p-body"><span class="p-cat">Baby Announcement</span><h3>Baby Boy Announcement Box — BB-102</h3><div class="p-price"><span class="now">Rs. 160</span><span class="per">per piece</span></div><span class="view-all">View All Baby Boxes →</span></div></article></a>
+    <a class="prod-link" href="hajj-umrah-gift-sets/"><article class="prod"><div class="p-img"><picture><source type="image/webp" srcset="images/black-gold-kaaba-set-480.webp 480w, images/black-gold-kaaba-set.webp 750w" sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 20vw" /><img src="images/black-gold-kaaba-set.jpg" alt="Hajj Tabarruk Gift Set — Black & Gold Kaaba" loading="lazy" /></picture></div><div class="p-body"><span class="p-cat">Hajj Tabarruk</span><h3>Hajj Tabarruk Gift Set — Black &amp; Gold Kaaba</h3><div class="p-price"><span class="now">From Rs. 190</span><span class="per">per set</span></div><span class="view-all">View All Hajj Sets →</span></div></article></a>
+  </div></div>
 
   <!-- HOW IT WORKS -->
   <div class="band" style="margin-top:.4rem">
@@ -280,142 +275,40 @@
   </div>
   <div class="wrap">
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Select Design</h3><p>Choose your favourite design from the collections below.</p></div>
+      <div class="step"><div class="n">1</div><h3>Select Design</h3><p>Choose your favourite design from the collections above.</p></div>
       <div class="step"><div class="n">2</div><h3>Place Order</h3><p>Fill the short form — your order opens ready-written on WhatsApp.</p></div>
       <div class="step"><div class="n">3</div><h3>Approve the Design</h3><p>We send your customised design proof for approval before printing.</p></div>
       <div class="step"><div class="n">4</div><h3>Get It at Your Door</h3><p>Carefully packed and delivered to your doorstep — COD available.</p></div>
     </div>
   </div>
 
-  <!-- EXPLORE OUR COLLECTIONS — slideshow -->
-  <div class="band" id="collections">
-    <h2>Explore Our <em>Collections</em></h2>
-    <p>Slide sideways — tap a collection to jump straight to it</p>
-    <p style="margin-top:.55rem">✦ <b>44 new designs</b> added — <a href="/umrah-tabarruk-gift-sets/" style="color:var(--gold-soft)">Umrah Tabarruk</a> · <a href="/bid-boxes/">Bid Boxes</a> · <a href="/shadi-cards-lahore/">Shadi Cards</a></p>
-  </div>
-  <div class="wrap">
-    <div class="slider" data-slider>
-      <div class="viewport">
-        <div class="track">
-          <a class="slide col-slide" href="#umrah"><div class="col-card"><picture><source type="image/webp" srcset="images/asset-60-480.webp 480w, images/asset-60.webp 900w" sizes="(max-width: 560px) 45vw, 370px" /><img src="images/asset-60.jpg" alt="Hajj and Umrah Tabarruk gift sets"  width="900" height="600" loading="lazy" decoding="async" /></picture><div class="col-name">Hajj &amp; Umrah Tabarruk</div><div class="col-sub">From Rs. 190</div></div></a>
-          <a class="slide col-slide" href="#shadi"><div class="col-card"><picture><source type="image/webp" srcset="images/asset-56-480.webp 480w, images/asset-56.webp 900w" sizes="(max-width: 560px) 45vw, 370px" /><img src="images/asset-56.jpg" alt="Wedding invitation cards"  width="900" height="600" loading="lazy" decoding="async" /></picture><div class="col-name">Wedding Invitations</div><div class="col-sub">Custom quote</div></div></a>
-          <a class="slide col-slide" href="#bid"><div class="col-card"><picture><source type="image/webp" srcset="images/asset-59-480.webp 480w, images/asset-59.webp 750w" sizes="(max-width: 560px) 45vw, 370px" /><img src="images/asset-59.jpg" alt="Nikkah bid boxes"  width="750" height="500" loading="lazy" decoding="async" /></picture><div class="col-name">Nikkah Bid Boxes</div><div class="col-sub">From Rs. 3,000</div></div></a>
-          <a class="slide col-slide" href="#bid"><div class="col-card"><picture><source type="image/webp" srcset="images/asset-58-480.webp 480w, images/asset-58.webp 900w" sizes="(max-width: 560px) 45vw, 370px" /><img src="images/asset-58.jpg" alt="Tin boxes"  width="900" height="600" loading="lazy" decoding="async" /></picture><div class="col-name">Tin Boxes</div><div class="col-sub">In Designs below</div></div></a>
-          <a class="slide col-slide" href="#baby"><div class="col-card"><picture><source type="image/webp" srcset="images/asset-55-480.webp 480w, images/asset-55.webp 900w" sizes="(max-width: 560px) 45vw, 370px" /><img src="images/asset-55.jpg" alt="Baby birth announcement boxes"  width="900" height="600" loading="lazy" decoding="async" /></picture><div class="col-name">Baby Birth Announcement</div><div class="col-sub">From Rs. 3,200</div></div></a>
-          <a class="slide col-slide" href="#designs"><div class="col-card"><picture><source type="image/webp" srcset="images/asset-12-480.webp 480w, images/asset-12.webp 450w" sizes="(max-width: 560px) 45vw, 370px" /><img src="images/asset-12.jpg" alt="Design collection — dark and gold bid boxes"  width="450" height="900" loading="lazy" decoding="async" /></picture><div class="col-name">Designs</div><div class="col-sub">Price on WhatsApp</div></div></a>
-        </div>
-      </div>
-      <div class="controls">
-        <button class="arrow" data-prev aria-label="Previous">‹</button>
-        <span class="counter" data-counter>1 / 6</span>
-        <button class="arrow" data-next aria-label="Next">›</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 1: UMRAH -->
-  <div class="band" id="umrah">
-    <h2>Hajj &amp; Umrah <em>Tabarruk Sets</em></h2>
-    <p>Gift bag, 3-inch tin and Zamzam bottle — your family name printed on every piece</p>
-    <span class="from">Single sets from <b>Rs. 190</b> · Bulk <b>Rs. 190 / pc</b></span>
-  </div>
-  <div class="wrap"><div class="slider" data-slider><div class="viewport"><div class="track" id="grid-umrah"></div></div>
-    <div class="controls"><button class="arrow" data-prev aria-label="Previous">‹</button><span class="counter" data-counter></span><button class="arrow" data-next aria-label="Next">›</button></div></div>
-  </div>
-
-  <!-- SECTION 2: SHADI CARDS -->
-  <div class="band" id="shadi">
-    <h2>Shadi Cards — <em>Wedding Invitations</em></h2>
-    <p>Gold foil, floral prints and luxury boxed invitations — in your colours, with your names</p>
-    <span class="from">Price by design &amp; quantity — <b>free quote on WhatsApp</b></span>
-  </div>
-  <div class="wrap"><div class="slider" data-slider><div class="viewport"><div class="track" id="grid-shadi"></div></div>
-    <div class="controls"><button class="arrow" data-prev aria-label="Previous">‹</button><span class="counter" data-counter></span><button class="arrow" data-next aria-label="Next">›</button></div></div>
-  </div>
-
-  <!-- SECTION 3: BID BOXES -->
-  <div class="band" id="bid">
-    <h2>Nikkah <em>Bid Boxes</em></h2>
-    <p>Personalised with the couple's names and date — 20-piece packs for mithai and dates</p>
-    <span class="from">Packs from <b>Rs. 3,000 / 20 pcs</b></span>
-  </div>
-  <div class="wrap"><div class="slider" data-slider><div class="viewport"><div class="track" id="grid-bid"></div></div>
-    <div class="controls"><button class="arrow" data-prev aria-label="Previous">‹</button><span class="counter" data-counter></span><button class="arrow" data-next aria-label="Next">›</button></div></div>
-  </div>
-  <div class="wrap">
-    <span class="min-order">Minimum order sirf 20 pieces — Rs. 150 per piece se shuru</span>
-    <table class="price-table">
-      <tr><th>Bid Box Design</th><th>20-Piece Pack</th></tr>
-      <tr><td>BB 030 — Personalized Wedding Favor Bid Box</td><td>Rs. 3,000</td></tr>
-      <tr><td>BB 028 — Minimalist Nikkah Bid Box</td><td>Rs. 3,000</td></tr>
-      <tr><td>BB 027 — Nikkah Bid Box Wedding Favor</td><td>Rs. 3,500</td></tr>
-      <tr><td>BB 018 — Beautiful Personalized Nikkah Bid Box</td><td>Rs. 4,000</td></tr>
-      <tr><td>BB 004 — Nikkah Bid Box Wedding Favor</td><td>Rs. 4,000</td></tr>
-      <tr><td>BB 043 — Beautiful Nikkah Bid Box</td><td>Rs. 5,000</td></tr>
-      <tr><td>BB 042 — Elegant Customized Wedding Favor Box</td><td>Rs. 5,000</td></tr>
-      <tr><td>BB 039 — Premium Personalized Nikkah Bid Box</td><td>Rs. 6,000</td></tr>
-    </table>
-  </div>
-
-  <!-- SECTION 4: BABY -->
-  <div class="band" id="baby">
-    <h2>Birth Announcement <em>Boxes</em></h2>
-    <p>For baby boys and baby girls — name and birth date printed on every box</p>
-    <span class="from">From <b>Rs. 3,200 / 20 pcs</b></span>
-  </div>
-  <div class="wrap"><div class="slider" data-slider><div class="viewport"><div class="track" id="grid-baby"></div></div>
-    <div class="controls"><button class="arrow" data-prev aria-label="Previous">‹</button><span class="counter" data-counter></span><button class="arrow" data-next aria-label="Next">›</button></div></div>
-  </div>
-
-  <!-- SECTION 5: DESIGNS -->
-  <div class="band" id="designs">
-    <h2>Designs — <em>Pick a Design You Love</em></h2>
-    <p>Shown for design only — like one? Its price is confirmed on WhatsApp for your quantity</p>
-    <span class="from">No prices here — <b>price confirmed on WhatsApp</b></span>
-  </div>
-  <div class="wrap"><div class="slider" data-slider><div class="viewport"><div class="track" id="grid-design"></div></div>
-    <div class="controls"><button class="arrow" data-prev aria-label="Previous">‹</button><span class="counter" data-counter></span><button class="arrow" data-next aria-label="Next">›</button></div></div>
-  </div>
-
-  <!-- FAQ -->
-  <div class="band">
-    <h2>Shaandaar Card Se <em>Order Kyun</em> Karein?</h2>
-    <p>Chhoti order bhi, poori personalisation bhi</p>
-  </div>
-  <div class="wrap"><div class="faq"><div class="faq-item"><p>Minimum order sirf 20 pieces hai — jabke zyada tar sellers 50 ya 100 boxes mangte hain. Is liye chhoti shadi ya chhoti family ke liye bhi order karna asaan hai. Har box aur set par aap ka naam print hota hai, aur design proof pehle WhatsApp par bheja jata hai — approve karne ke baad hi print hota hai.</p></div><div class="faq-item"><p>Umrah Tabarruk sets Rs. 190 se shuru, bid boxes Rs. 150 per piece se, birth announcement boxes Rs. 3,200 per 20-piece pack se. Payment Cash on Delivery hai — poore Pakistan mein. Order sirf WhatsApp par hota hai: +92 333 3741607.</p></div></div></div>
-  <div class="band" id="faq">
-    <h2>Frequently Asked <em>Questions</em></h2>
-    <p>Bid boxes, Umrah Tabarruk sets aur shadi cards ke baare mein aksar puche gaye sawal</p>
-  </div>
-  <div class="wrap">
-    <div class="faq">
-      <div class="faq-item"><h3>Bid box ki minimum order quantity kya hai?</h3><p>Sirf 20 pieces. Nikkah bid boxes Rs. 3,000 per 20-piece pack se shuru hote hain — yani Rs. 150 per piece.</p></div>
-      <div class="faq-item"><h3>Umrah Tabarruk gift set ki price kya hai?</h3><p>Single set Rs. 190 se shuru hota hai, aur bulk packs bhi Rs. 190 per piece hain. Har set mein gift bag, tin box aur Zamzam bottle hoti hai, aap ke naam ke saath.</p></div>
-      <div class="faq-item"><h3>Kya Cash on Delivery (COD) available hai?</h3><p>Ji haan — poore Pakistan mein Cash on Delivery available hai. Order WhatsApp par confirm hota hai.</p></div>
-      <div class="faq-item"><h3>Kya apna naam ya date print karwa sakte hain?</h3><p>Ji haan — dulha-dulhan ya family ka naam aur date har design par print hoti hai. Printing se pehle design proof WhatsApp par bheja jata hai.</p></div>
-      <div class="faq-item"><h3>Shadi card ki price kya hai?</h3><p>Shadi cards ki price design aur quantity par hoti hai — WhatsApp par free quote mil jata hai.</p></div>
-      <div class="faq-item"><h3>Order kaise karein?</h3><p>Neeche order form bharein — aap ka order tayyar likha hua WhatsApp par khul jayega. Koi account ya online payment ki zaroorat nahi.</p></div>
-    </div>
-  </div>
-
-
   <!-- CUSTOMER REVIEWS -->
   <div class="band" id="reviews">
     <h2>Customer <em>Reviews</em></h2>
     <p>Hamare customers ne khud kya kaha — WhatsApp par mile asli reviews</p>
   </div>
-  <div class="wrap"><div class="reviews">
-      <div class="faq-item review-card"><p>&ldquo;I have received the parcel. The quality of printing and material is very nice. Thank you for delivering so early. Looking forward to order again soon.&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;I received my parcel everything is perfect quality is perfect thankyou so much once again&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;It was received and everything was soo good. 10/10. Jazaakallah kahyr for the patience&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;I just received the boxes and they're so pretty.. The quality is really good and I absolutely loved them. Thank you so much.&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;Thank you so much these are perfect ...100% satisfied customer will order again inshaallah in the future&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;Received my parcel Quality is great Will buy again&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;Boxes are very nice, very good quality. Thank you&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;Thank u so much ap ka parsal pouch chouka ba mashallah both hi zabaradst ha sb Koch&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;Masha Allah really pretty&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-      <div class="faq-item review-card"><p>&ldquo;Such a beautiful and perfect boxes..... inshallah soon order again. Thanks alote for the amazing work&rdquo;</p><p class="review-by">&mdash; Verified Customer</p></div>
-  </div></div>
+  <div class="wrap"><div class="reviews-carousel"><div class="reviews-track">
+      <div class="faq-item review-card"><p>&ldquo;I have received the parcel. The quality of printing and material is very nice. Thank you for delivering so early. Looking forward to order again soon.&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;I received my parcel everything is perfect quality is perfect thankyou so much once again&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;It was received and everything was soo good. 10/10. Jazaakallah kahyr for the patience&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;I just received the boxes and they're so pretty.. The quality is really good and I absolutely loved them. Thank you so much.&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;Thank you so much these are perfect ...100% satisfied customer will order again inshaallah in the future&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;Received my parcel Quality is great Will buy again&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;Boxes are very nice, very good quality. Thank you&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;Thank u so much ap ka parsal pouch chouka ba mashallah both hi zabaradst ha sb Koch&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;Masha Allah really pretty&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card"><p>&ldquo;Such a beautiful and perfect boxes..... inshallah soon order again. Thanks alote for the amazing work&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;I have received the parcel. The quality of printing and material is very nice. Thank you for delivering so early. Looking forward to order again soon.&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;I received my parcel everything is perfect quality is perfect thankyou so much once again&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;It was received and everything was soo good. 10/10. Jazaakallah kahyr for the patience&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;I just received the boxes and they're so pretty.. The quality is really good and I absolutely loved them. Thank you so much.&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;Thank you so much these are perfect ...100% satisfied customer will order again inshaallah in the future&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;Received my parcel Quality is great Will buy again&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;Boxes are very nice, very good quality. Thank you&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;Thank u so much ap ka parsal pouch chouka ba mashallah both hi zabaradst ha sb Koch&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;Masha Allah really pretty&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+      <div class="faq-item review-card" aria-hidden="true"><p>&ldquo;Such a beautiful and perfect boxes..... inshallah soon order again. Thanks alote for the amazing work&rdquo;</p><p class="review-by"><span class="verified-badge">&#10003;</span> Verified Customer</p></div>
+  </div></div></div>
 
 
   <!-- ORDER -->
@@ -426,6 +319,7 @@
   <div class="wrap">
     <div class="panel order-panel">
         <h3>Order <em>form</em></h3>
+        <div id="orderListWrap" style="margin-bottom:.9rem"></div>
         <form class="wa-form" id="leadForm" novalidate>
           <div><label for="lfName">Your Name *</label><input type="text" id="lfName" autocomplete="name" placeholder="e.g. Muhammad Ahmad" /></div>
           <div><label for="lfPhone">Your WhatsApp Number *</label><input type="tel" id="lfPhone" autocomplete="tel" placeholder="03xx xxxxxxx" /></div>
@@ -437,7 +331,7 @@
               <option>Tin / Wedding Favour Box</option>
               <option>Wedding Invitation Card</option>
               <option>Baby Birth Announcement Box</option>
-              <option>Design from the Designs Section — Price Confirm Karna Hai</option>
+              <option>Design from a collection page — Price Confirm Karna Hai</option>
               <option>Something else / Custom design</option>
             </select></div>
           <div><label for="lfQty">Quantity (pieces)</label><input type="number" id="lfQty" min="1" step="1" placeholder="e.g. 100" /></div>
@@ -460,18 +354,18 @@
     <div class="foot-flex">
       <img class="f-logo" src="images/asset-57.png" alt="Shaandaar Card logo" width="512" height="512" loading="lazy" />
       <nav aria-label="Collections">
-        <a href="#umrah">Umrah Tabarruk</a>
-        <a href="#shadi">Shadi Cards</a>
-        <a href="#bid">Bid Boxes</a>
-        <a href="#baby">Baby Announcement</a>
-        <a href="#designs">Designs</a>
+        <a href="umrah-tabarruk-gift-sets/">Umrah Tabarruk</a>
+        <a href="shadi-cards-lahore/">Shadi Cards</a>
+        <a href="bid-boxes/">Bid Boxes</a>
+        <a href="birth-announcement-boxes/">Baby Announcement</a>
+        <a href="hajj-umrah-gift-sets/">Hajj Tabarruk</a>
         <a href="#order">Order Form</a>
       </nav>
       <a href="https://wa.me/923333741607" target="_blank" rel="noopener">WhatsApp: +92 333 3741607</a>
     </div>
-    <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(235,220,187,.25);display:flex;flex-wrap:wrap;gap:.35rem 1.2rem"><span style="color:#D9B36A;font-weight:600;font-size:.85rem;letter-spacing:.12em">POPULAR PAGES:</span><a href="/bid-boxes/">Nikkah Bid Boxes</a><a href="/umrah-tabarruk-gift-sets/">Umrah Gift Sets</a><a href="/umrah-tabarruk-price/">Umrah Prices</a><a href="/shadi-cards-lahore/">Shadi Cards Lahore</a><a href="/birth-announcement-boxes/">Birth Announcement</a><a href="/barat-bid-boxes/">Barat Bid Boxes</a><a href="/wholesale-bid-boxes/">Wholesale Bid Boxes</a><a href="/simple-bid-boxes/">Bid Boxes</a><a href="/hajj-umrah-gift-sets/">Hajj & Umrah Sets</a><a href="/guides/nikkah-bid-box-mein-kya-daalte-hain/">Bid Box Guide</a><a href="/about/">About</a><a href="/">Home</a></div>
+    <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(235,220,187,.25);display:flex;flex-wrap:wrap;gap:.35rem 1.2rem"><span style="color:#D9B36A;font-weight:600;font-size:.85rem;letter-spacing:.12em">POPULAR PAGES:</span><a href="bid-boxes/">Nikkah Bid Boxes</a><a href="umrah-tabarruk-gift-sets/">Umrah Gift Sets</a><a href="umrah-tabarruk-price/">Umrah Prices</a><a href="shadi-cards-lahore/">Shadi Cards Lahore</a><a href="birth-announcement-boxes/">Birth Announcement</a><a href="barat-bid-boxes/">Barat Bid Boxes</a><a href="wholesale-bid-boxes/">Wholesale Bid Boxes</a><a href="simple-bid-boxes/">Bid Boxes</a><a href="hajj-umrah-gift-sets/">Hajj & Umrah Sets</a><a href="guides/nikkah-bid-box-mein-kya-daalte-hain/">Bid Box Guide</a><a href="about/">About</a><a href="index.html">Home</a></div>
     <div class="foot-bottom">
-      <span><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms-conditions/">Terms &amp; Conditions</a></span>
+      <span><a href="privacy-policy/">Privacy Policy</a> &middot; <a href="terms-conditions/">Terms &amp; Conditions</a></span>
       <span>© 2026 Shaandaar Card — Shadi Card • Bid Box • Tabarruk</span>
       <span>Prices in PKR · Single pieces &amp; bulk packs · COD available</span>
     </div>
@@ -504,180 +398,29 @@
   "use strict";
   var WA = "923333741607";
   var fmt = function(n){ return "Rs. " + n.toLocaleString("en-PK"); };
-  var IMG = { umrah:"images/asset-54.jpg", nikkah:"images/asset-36.jpg", invitation:"images/asset-56.jpg", baby:"images/asset-55.jpg", design:"images/asset-12.jpg" };
-  var CATNAME = { umrah:"Umrah Tabarruk", nikkah:"Nikkah Bid Box", invitation:"Wedding Invitation", baby:"Baby Announcement", design:"Design Collection" };
-  var BULK = { "20":3800, "30":5700, "40":7600, "50":9500, "100":19000, "150":28500, "200":38000, "300":57000 };
 
-  var PRODUCTS = [
-    { id:"u1", cat:"umrah", img:"images/asset-54.jpg", name:"Premium Umrah Tabaruk Gift Set 1", price:190, was:240, packs:BULK, unit:"set", badge:"Best Seller", note:"Our best-selling set — gift bag, Zamzam bottle and tin, with name printing.", per:"per set" },
-    { id:"u2", cat:"umrah", img:"images/asset-53.jpg", name:"Umrah Gift Set 17", price:310, was:330, packs:BULK, unit:"set", note:"Cream and green floral set with your family name printed on every piece.", per:"per set" },
-    { id:"u3", cat:"umrah", img:"images/asset-52.jpg", name:"Umrah Gift 12×8 — Large Size", price:400, was:450, packs:BULK, unit:"set", badge:"Large Size", badgeClass:"chocb", note:"The larger 12×8 inch gift set — room for more tabarruk.", per:"per set" },
-    { id:"u4", cat:"umrah", img:"images/asset-51.jpg", name:"Customized Umrah Gift Bags", packs:BULK, badge:"Bulk Pack", badgeClass:"goldb", note:"Bag only — Kaaba design with your family name printed.", per:"Rs. 190 per piece" },
-    { id:"u5", cat:"umrah", img:"images/asset-50.jpg", name:"Exclusive Umrah Hamper — Bag + Tin + Bottle", packs:BULK, badge:"Full Set", badgeClass:"goldb", note:"The complete hamper: gift bag, 3-inch tin and 120ml Zamzam bottle.", per:"Rs. 190 per piece" },
-    { id:"u6", cat:"umrah", img:"images/asset-49.jpg", name:"Elegant Umrah Giveaway Set — Custom Gift Bag", packs:BULK, note:"An elegant giveaway set with a custom printed gift bag.", per:"Rs. 190 per piece" },
-    { id:"u7", cat:"umrah", img:"images/asset-48.jpg", name:"Umrah Return Gift Set — With Zamzam Bottle", packs:BULK, note:"A ready return gift set, Zamzam bottle included.", per:"Rs. 190 per piece" },
-    { id:"u8", cat:"umrah", img:"images/asset-47.jpg", name:"Umrah Tabarruk Boxes — Black & White", packs:BULK, note:"Black and white Umrah Mubarak boxes with ribbon bows, bulk packs.", per:"Rs. 190 per piece" },
-    { id:"u9", cat:"umrah", img:"images/asset-46.jpg", name:"Premium Umrah Tin Box — 3-Inch", packs:BULK, note:"3-inch diameter printed tin for dates and mithai.", per:"Rs. 190 per piece" },
-    { id:"u10", cat:"umrah", img:"images/asset-45.jpg", name:"Umrah Tabarruk Gift Bags — 5.5 × 7.5 Inch", packs:BULK, note:"5.5 × 7.5 inch premium gift bags, black and gold designs.", per:"Rs. 190 per piece" },
-    { id:"u11", cat:"umrah", img:"images/asset-44.jpg", name:"Complete Umrah Packaging Set — 3-Piece", packs:BULK, badge:"3-Piece", badgeClass:"goldb", note:"Bag + tin + bottle — all three coordinated in one design.", per:"Rs. 190 per piece" },
-    { id:"i1", cat:"invitation", img:"images/asset-43.jpg", name:"Gold Foil Wedding Invitation", price:null, badge:"Luxury", badgeClass:"goldb", note:"Gold foil floral border on ivory card, with a wax seal.", per:"Custom quote — by design & quantity" },
-    { id:"i2", cat:"invitation", img:"images/asset-42.jpg", name:"Floral Print Shadi Card", price:null, note:"Chocolate and burnt-orange floral theme — matching envelope included.", per:"Custom quote — by design & quantity" },
-    { id:"i3", cat:"invitation", img:"images/asset-41.jpg", name:"Luxury Boxed Invitation", price:null, note:"A premium invitation suite presented in a box — for VIP guests.", per:"Custom quote — by design & quantity" },
-    { id:"i4", cat:"invitation", img:"images/asset-40.jpg", name:"Ivory Arch Wedding Invitation", price:null, note:"Cream card with a gold arch and lantern design — Bismillah calligraphy at the top.", per:"Custom quote — by design & quantity" },
-    { id:"i5", cat:"invitation", img:"images/asset-39.jpg", name:"Navy & Gold Classic Shadi Card", price:null, note:"Deep navy card with gold text and a floral-lined envelope — a timeless classic.", per:"Custom quote — by design & quantity" },
-    { id:"n1", cat:"nikkah", img:"images/asset-38.jpg", name:"BB 030 — Personalized Wedding Favor Bid Box", from:3000, note:"Pyramid bid boxes with the couple's names and date in gold print.", per:"20-piece pack · starting price" },
-    { id:"n2", cat:"nikkah", img:"images/asset-37.jpg", name:"BB 028 — Minimalist Nikkah Bid Box", from:3000, note:"A simple, elegant pyramid design with a ribbon bow.", per:"20-piece pack · starting price" },
-    { id:"n3", cat:"nikkah", img:"images/asset-36.jpg", name:"BB 043 — Beautiful Nikkah Bid Box", from:5000, note:"Square boxes with pink roses, gold corners and a personalised name tag.", per:"20-piece pack · starting price" },
-    { id:"n4", cat:"nikkah", img:"images/asset-35.jpg", name:"BB 039 — Premium Personalized Nikkah Bid Box", from:6000, badge:"Premium", badgeClass:"goldb", note:"Clear premium boxes with white roses and gold detailing — full personalisation.", per:"20-piece pack · starting price" },
-    { id:"n5", cat:"nikkah", img:"images/asset-34.jpg", name:"BB 027 — Nikkah Bid Box Wedding Favor", from:3500, note:"Maroon ribbon boxes with red roses and 'Nikkah Mubarak' tags for your guests.", per:"20-piece pack · starting price" },
-    { id:"n6", cat:"nikkah", img:"images/asset-33.jpg", name:"BB 018 — Beautiful Personalized Nikkah Bid Box", from:4000, note:"Round boxes topped with white roses and gold ribbon, names printed on the side.", per:"20-piece pack · starting price" },
-    { id:"n7", cat:"nikkah", img:"images/asset-32.jpg", name:"BB 004 — Nikkah Bid Box Wedding Favor", from:4000, note:"Round cream boxes with a gold name disc and satin bow.", per:"20-piece pack · starting price" },
-    { id:"n8", cat:"nikkah", img:"images/asset-31.jpg", name:"BB 042 — Elegant Customized Wedding Favor Box", from:5000, note:"Damask boxes with a wooden couple monogram, roses and a tassel tag.", per:"20-piece pack · starting price" },
-    { id:"b1", cat:"baby", img:"images/asset-30.jpg", name:"Luxury Baby Gift Bag Set — BB-001", from:15000, badge:"Luxury Set", badgeClass:"goldb", note:"The complete set: half-kg sweet tin, printed butter paper, tasbeeh counter and Yaseen Shareef.", per:"luxury set price" },
-    { id:"b2", cat:"baby", img:"images/asset-29.jpg", name:"Baby Boy Birth Announcement Box — BB-106", from:3200, note:"A blue-themed mithai box for a baby boy.", per:"20-piece pack · starting price" },
-    { id:"b3", cat:"baby", img:"images/asset-28.jpg", name:"Baby Girl Birth Announcement Box — BB-114", from:3200, note:"A pink-themed box for a baby girl, with name printing.", per:"20-piece pack · starting price" },
-    { id:"b4", cat:"baby", img:"images/asset-27.jpg", name:"Baby Girl Announcement Box — BB-112", from:3200, note:"Sweet announcement box with the baby's name and birth date.", per:"20-piece pack · starting price" },
-    { id:"b5", cat:"baby", img:"images/asset-26.jpg", name:"Blue Baby Boy Announcement Box — BB-124", from:4200, note:"A deep blue premium design.", per:"20-piece pack · starting price" },
-    { id:"b6", cat:"baby", img:"images/asset-25.jpg", name:"Baby Boy Announcement Box — BB-102", from:3200, note:"Classic blue design, personalised with name and date.", per:"20-piece pack · starting price" },
-    { id:"b7", cat:"baby", img:"images/asset-24.jpg", name:"Baby Announcement Box — BB-101", from:3200, note:"Our classic announcement box for boys and girls.", per:"20-piece pack · starting price" },
-    { id:"b8", cat:"baby", img:"images/asset-23.jpg", name:"Custom Baby Boy Announcement Box — BB-142", from:5000, note:"A fully custom design — with photo and name.", per:"20-piece pack · starting price" },
-    { id:"t1", cat:"design", design:true, img:"images/asset-22.jpg", name:"Round Rose Tin Bid Box", note:"Round tin-style box with white roses and gold berries — for tabarruk, baraat and wedding favours.", per:"Price on WhatsApp" },
-    { id:"t2", cat:"design", design:true, img:"images/asset-21.jpg", name:"Gold Carriage Wedding Ceremony Box", note:"White and gold handled favour box with a carriage motif — name printing available.", per:"Price on WhatsApp" },
-    { id:"t3", cat:"design", design:true, img:"images/asset-20.jpg", name:"Maroon Ribbon Wedding Ceremony Box", note:"Damask box with a maroon ribbon and flower — a classic wedding favour.", per:"Price on WhatsApp" },
-    { id:"u12", cat:"design", design:true, img:"images/asset-19.jpg", name:"Umrah Tabarruk Set — Blue Floral", badge:"New Design", badgeClass:"goldb", note:"Blue watercolour floral bag with matching tin and Zamzam bottle — family name printed on every piece.", per:"Price on WhatsApp" },
-    { id:"u13", cat:"design", design:true, img:"images/asset-18.jpg", name:"Black & Gold Umrah Packaging Set", note:"A coordinated black and gold set — carry bag, tabarruk box and Zamzam bottle in one design.", per:"Price on WhatsApp" },
-    { id:"u14", cat:"design", design:true, img:"images/asset-17.jpg", name:"Black Velvet Umrah Pouches — Gold Kaaba", note:"Soft velvet drawstring pouches with a gold Kaaba print — perfect for dates and small tabarruk.", per:"Price on WhatsApp" },
-    { id:"u15", cat:"design", design:true, img:"images/asset-16.jpg", name:"Kiswah-Style Umrah Gift Bag — Black & Gold", note:"Black gift bag with a gold kiswah-band design and gold rope handles.", per:"Price on WhatsApp" },
-    { id:"u16", cat:"design", design:true, img:"images/asset-15.jpg", name:"Umrah Mubarak Velvet Pouch Set", note:"Black pouches printed 'Umrah Mubarak' in gold — ready to fill with tabarruk and gift.", per:"Price on WhatsApp" },
-    { id:"n9", cat:"design", design:true, img:"images/asset-14.jpg", name:"Gold Floral Nikkah Favor Box", note:"Gold-accent favour boxes finished with fresh-look florals and the couple's names.", per:"Price on WhatsApp" },
-    { id:"n10", cat:"design", design:true, img:"images/asset-13.jpg", name:"Rose Stack Round Bid Box", note:"Stacked round boxes crowned with roses — a table-ready nikkah favour.", per:"Price on WhatsApp" },
-    { id:"n11", cat:"design", design:true, img:"images/asset-12.jpg", name:"Royal Dark Gold Bid Box", badge:"Design", badgeClass:"goldb", note:"Rich dark and gold decorated boxes for a royal nikkah theme.", per:"Price on WhatsApp" },
-    { id:"n12", cat:"design", design:true, img:"images/asset-11.jpg", name:"White & Gold Foil Nikkah Cube Box", note:"White cube box with gold foil corners and 'Nikkah Mubarak' printed on the side.", per:"Price on WhatsApp" },
-    { id:"n13", cat:"design", design:true, img:"images/asset-10.jpg", name:"Blossom Nikkah Bid Box", note:"Ivory boxes with blossom detailing and gold trim, personalised with names and date.", per:"Price on WhatsApp" },
-    { id:"n14", cat:"design", design:true, img:"images/asset-09.jpg", name:"Festive Marigold Bid Box", note:"Festive boxes dressed with marigold and rose blooms — made for baraat and nikkah days.", per:"Price on WhatsApp" },
-    { id:"t4", cat:"design", design:true, img:"images/asset-08.jpg", name:"Personalised Round Tin — Names & Date", note:"A keepsake round tin printed with the couple's names and wedding date on the lid.", per:"Price on WhatsApp" },
-    { id:"t5", cat:"design", design:true, img:"images/asset-07.jpg", name:"Medallion Print Round Tin Box", note:"Traditional medallion print tin with a gold rim — your names printed on the lid.", per:"Price on WhatsApp" },
-    { id:"b9", cat:"design", design:true, img:"images/asset-06.jpg", name:"Baby Boy Announcement Box — Ribbon Blue", note:"A ribbon-tied blue mithai box announcing your baby boy, with name and date printing.", per:"Price on WhatsApp" },
-    { id:"b10", cat:"design", design:true, img:"images/asset-05.jpg", name:"Baby Girl Announcement Tin — Pink", note:"A sweet pink announcement tin for a baby girl, personalised with her name.", per:"Price on WhatsApp" },
-    { id:"b11", cat:"design", design:true, img:"images/asset-04.jpg", name:"Baby Girl Announcement Box — Blush Pink", note:"Blush pink box with the baby's name and birth date printed on the lid.", per:"Price on WhatsApp" },
-    { id:"b12", cat:"design", design:true, img:"images/asset-03.jpg", name:"It's a Boy Announcement Box — Sky Blue", note:"Sky blue 'it's a boy' design — share the happy news in style.", per:"Price on WhatsApp" },
-    { id:"b13", cat:"design", design:true, img:"images/asset-02.jpg", name:"Baby Boy Announcement Box — Star Blue", note:"A star-and-moon blue design for your little boy's first announcement.", per:"Price on WhatsApp" },
-    { id:"b14", cat:"design", design:true, img:"images/asset-01.jpg", name:"Baby Announcement Box — Soft Blue", note:"A soft blue classic announcement box for boys and girls, with name printing.", per:"Price on WhatsApp" }
-  ];
 
-  var GRIDS = { "grid-umrah":["umrah"], "grid-shadi":["invitation"], "grid-bid":["nikkah"], "grid-baby":["baby"], "grid-design":["design"] };
 
-  var modeSel = {};
-  function priceModes(p){
-    if (!p || p.design || p.price === null) return null;
-    if (typeof p.price === "number" && p.packs) return { s:p.price, was:p.was, k:p.packs["20"], unit:p.unit || "set" };
-    if (p.packs) return { s:p.packs["20"] / 20, k:p.packs["20"], unit:"piece" };
-    if (typeof p.from === "number" && p.per && p.per.indexOf("pack") !== -1) return { s:p.from / 20, k:p.from, unit:"piece" };
-    return null;
-  }
-  function priceInner(p, m, mode){
-    if (mode === "pack") return '<span class="from-lbl">Bulk Pack</span><span class="now">' + fmt(m.k) + ' PKR</span><span class="per">pack of 20 pcs · ' + fmt(m.k / 20) + " per piece</span>";
-    return '<span class="from-lbl">Single Piece</span><span class="now">' + fmt(m.s) + " PKR</span>" + (m.was ? '<span class="was">' + fmt(m.was) + "</span>" : "") + '<span class="per">per ' + m.unit + "</span>";
-  }
-  function priceHTML(p){
-    var m = priceModes(p);
-    if (m) return '<div class="opts" role="group" aria-label="Single piece or bulk pack">' +
-      '<button type="button" class="opt is-on" data-mode="single" data-pid="' + p.id + '"><span>Single Piece</span><b>' + fmt(m.s) + "</b></button>" +
-      '<button type="button" class="opt" data-mode="pack" data-pid="' + p.id + '"><span>Pack of 20</span><b>' + fmt(m.k) + "</b></button></div>" +
-      '<div data-pricebox="' + p.id + '">' + priceInner(p, m, "single") + "</div>";
-    if (p.design) return '<span class="now">Price on WhatsApp</span><span class="per">Price WhatsApp par confirm karein</span>';
-    if (typeof p.price === "number") return '<span class="from-lbl">From</span><span class="now">' + fmt(p.price) + " PKR</span>" + (p.was ? '<span class="was">' + fmt(p.was) + "</span>" : "") + '<span class="per">' + p.per + "</span>";
-    if (p.packs) return '<span class="from-lbl">From</span><span class="now">' + fmt(p.packs["20"]) + ' PKR</span><span class="per">pack of 20 · ' + p.per + "</span>";
-    if (typeof p.from === "number") return '<span class="from-lbl">From</span><span class="now">' + fmt(p.from) + ' PKR</span><span class="per">' + p.per + "</span>";
-    return '<span class="now">Custom Quote</span><span class="per">' + p.per + "</span>";
-  }
-  function lineFor(p){
-    var img = p.img || IMG[p.cat];
-    var m = priceModes(p);
-    if (m){
-      var mode = modeSel[p.id] || "single";
-      if (mode === "pack") return { key:p.id + "-pack", name:p.name, detail:"Bulk pack of 20 pcs · " + fmt(m.k / 20) + " per piece", price:m.k, img:img };
-      return { key:p.id + "-single", name:p.name, detail:"Single piece · per " + m.unit, price:m.s, img:img };
-    }
-    if (p.design || p.price === null) return { key:p.id, name:p.name, detail:"Quote requested — price confirmed on WhatsApp", price:null, img:img };
-    if (typeof p.price === "number") return { key:p.id, name:p.name, detail:"Single set · " + p.per, price:p.price, img:img };
-    if (p.packs) return { key:p.id, name:p.name, detail:"Bulk pack of 20 pcs · Rs. 190 per piece", price:p.packs["20"], img:img };
-    return { key:p.id, name:p.name, detail:"20-piece pack · starting price", price:p.from, img:img };
-  }
 
-  function renderProducts(){
-    Object.keys(GRIDS).forEach(function(gid){
-      var track = document.getElementById(gid);
-      if (!track) return;
-      PRODUCTS.filter(function(p){ return GRIDS[gid].indexOf(p.cat) !== -1; }).forEach(function(p){
-        var s = document.createElement("div");
-        s.className = "slide";
-        s.innerHTML = '<article class="prod"><div class="p-img"><picture><source type="image/webp" srcset="' + (p.img || IMG[p.cat]).replace('.jpg','-480.webp') + ' 480w, ' + (p.img || IMG[p.cat]).replace('.jpg','.webp') + ' 750w" sizes="350px" /><img src="' + (p.img || IMG[p.cat]) + '" alt="' + p.name + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + IMG[p.cat] + '\';" /></picture>' +
-          (p.badge ? '<span class="badge ' + (p.badgeClass || "") + '">' + p.badge + "</span>" : "") + '</div><div class="p-body">' +
-          '<span class="p-cat">' + CATNAME[p.cat] + "</span><h3>" + p.name + '</h3><p class="p-note">' + p.note + '</p>' +
-          '<div class="p-price">' + priceHTML(p) + '</div>' +
-          '<button class="add-btn" data-add="' + p.id + '">Add to Order List</button></div></article>';
-        track.appendChild(s);
-      });
-    });
-  }
 
-  renderProducts();
-
-  /* ---------- slideshows: swipe + arrows + counter (Pristine style) ---------- */
-  document.querySelectorAll("[data-slider]").forEach(function(sl){
-    var vp = sl.querySelector(".viewport");
-    var slides = sl.querySelectorAll(".slide");
-    var counter = sl.querySelector("[data-counter]");
-    var prev = sl.querySelector("[data-prev]"), next = sl.querySelector("[data-next]");
-    var total = slides.length;
-    function step(){ var s = slides[0]; return s ? s.getBoundingClientRect().width + 14.4 : vp.clientWidth; }
-    function idx(){ return Math.max(0, Math.min(total - 1, Math.round(vp.scrollLeft / step()))); }
-    function update(){
-      var i = idx();
-      if (counter) counter.textContent = (i + 1) + " / " + total;
-      if (prev) prev.disabled = i <= 0;
-      if (next) next.disabled = vp.scrollLeft >= vp.scrollWidth - vp.clientWidth - 8;
-    }
-    if (prev) prev.addEventListener("click", function(){ vp.scrollBy({ left:-step(), behavior:"smooth" }); });
-    if (next) next.addEventListener("click", function(){ vp.scrollBy({ left: step(), behavior:"smooth" }); });
-    var t; vp.addEventListener("scroll", function(){ clearTimeout(t); t = setTimeout(update, 60); }, { passive:true });
-    window.addEventListener("resize", update);
-    update();
-
-    /* touch swipe: drag the images sideways to change slide — a tap/click never changes the slide */
-    var tsX = 0, tsY = 0, tsScroll = 0, dragging = false, swiped = false;
-    vp.addEventListener("touchstart", function(e){
-      var tc = e.touches[0];
-      tsX = tc.clientX; tsY = tc.clientY; tsScroll = vp.scrollLeft;
-      dragging = true; swiped = false;
-    }, { passive:true });
-    vp.addEventListener("touchmove", function(e){
-      if (!dragging) return;
-      var tc = e.touches[0], dx = tc.clientX - tsX, dy = tc.clientY - tsY;
-      if (!swiped && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) swiped = true;
-      if (swiped){ e.preventDefault(); vp.scrollLeft = tsScroll - dx; }
-    }, { passive:false });
-    function endSwipe(){
-      if (!dragging) return;
-      dragging = false;
-      if (swiped){
-        swiped = false;
-        vp.scrollTo({ left: Math.round(vp.scrollLeft / step()) * step(), behavior:"smooth" });
-        /* the tap that ends a swipe must not act as a click (no jump, no slide change by click) */
-        var cap = function(ev){ ev.preventDefault(); ev.stopPropagation(); vp.removeEventListener("click", cap, true); };
-        vp.addEventListener("click", cap, true);
-        setTimeout(function(){ vp.removeEventListener("click", cap, true); }, 400);
-      }
-    }
-    vp.addEventListener("touchend", endSwipe);
-    vp.addEventListener("touchcancel", function(){ dragging = false; swiped = false; });
-  });
 
   /* ---------- order list (kept for the WhatsApp message only — no on-page display) ---------- */
   var order = [];
+  var SC_KEY = "sc-order";
+  function scRead(){ try{ return JSON.parse(localStorage.getItem(SC_KEY) || "[]"); }catch(e){ return []; } }
+  function scSave(list){ try{ localStorage.setItem(SC_KEY, JSON.stringify(list)); }catch(e){} }
+  try{ scRead().forEach(function(i){ if(!order.some(function(x){ return x.key === i.key; })) order.push(i); }); }catch(e){}
+  function renderOrderList(){
+    var w = document.getElementById("orderListWrap"); if(!w) return;
+    if(!order.length){ w.innerHTML = '<p class="d-empty">Your order list is empty — open any product page and add a 20-piece pack.</p>'; return; }
+    var html = "";
+    order.forEach(function(i, n){ html += '<div class="d-item"><img src="' + (i.img || "images/asset-57.png") + '" alt="" /><div style="flex:1"><div class="di-name">' + i.name + '</div><div class="di-meta">' + i.detail + '</div></div><span class="di-price">' + (i.price === null ? "Quote" : fmt(i.price)) + '</span><button type="button" class="di-rm" data-rm="' + n + '">Remove</button></div>'; });
+    html += '<div class="d-total"><span>Total</span><span>' + fmt(orderTotal()) + '</span></div>';
+    w.innerHTML = html;
+  }
+  renderOrderList();
   function orderTotal(){ return order.reduce(function(s,i){ return s + (i.price || 0); }, 0); }
-  /* One order message, built from the form fields + the order list (items added from the slideshows) — used by the WhatsApp submit. */
+  /* One order message, built from the form fields + the order list (items added from the product pages) — used by the WhatsApp submit. */
   function buildOrderMessage(){
     var name = document.getElementById("lfName").value.trim();
     var phone = document.getElementById("lfPhone").value.trim();
@@ -704,25 +447,18 @@
     return lines.join("\n");
   }
   document.addEventListener("click", function(e){
-    var mb = e.target.closest("[data-mode]");
-    if (mb){
-      var pid = mb.getAttribute("data-pid");
-      modeSel[pid] = mb.getAttribute("data-mode");
-      document.querySelectorAll('[data-mode][data-pid="' + pid + '"]').forEach(function(b){ b.classList.toggle("is-on", b === mb); });
-      var mp = PRODUCTS.find(function(x){ return x.id === pid; });
-      var box = document.querySelector('[data-pricebox="' + pid + '"]');
-      if (mp && box) box.innerHTML = priceInner(mp, priceModes(mp), modeSel[pid]);
+    var ab = e.target.closest("[data-sc-add]");
+    if (ab){
+      var pv = ab.getAttribute("data-sc-price");
+      var item = { key:ab.getAttribute("data-sc-key"), name:ab.getAttribute("data-sc-name"), detail:ab.getAttribute("data-sc-detail"), price:(pv === null || pv === "") ? null : parseInt(pv, 10), img:ab.getAttribute("data-sc-img") || "" };
+      if (order.some(function(i){ return i.key === item.key; })){ showToast("This item is already in your order list"); return; }
+      order.push(item); scSave(order); renderOrderList();
+      showToast("Added: " + item.name + " — 20-piece pack");
+      ab.classList.add("added"); ab.textContent = "✓ Added";
       return;
     }
-    var ab = e.target.closest("[data-add]");
-    if (ab){
-      var p = PRODUCTS.find(function(x){ return x.id === ab.getAttribute("data-add"); });
-      var line = lineFor(p);
-      if (order.some(function(i){ return i.key === line.key; })){ showToast("This item is already in your order list"); }
-      else { order.push(line); showToast("Added: " + p.name); }
-      ab.classList.add("added"); ab.textContent = "✓ Added";
-      setTimeout(function(){ ab.classList.remove("added"); ab.textContent = "Add to Order List"; }, 1600);
-    }
+    var rb = e.target.closest("[data-rm]");
+    if (rb){ var n = parseInt(rb.getAttribute("data-rm"), 10); order.splice(n, 1); scSave(order); renderOrderList(); }
   });
   var toastTimer;
   function showToast(msg){
@@ -741,6 +477,7 @@
     if (!name || !phone || !city){ err.classList.add("show"); showToast("Please add your name, WhatsApp number and city"); return; }
     err.classList.remove("show");
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(buildOrderMessage()), "_blank", "noopener");
+    order = []; scSave([]); renderOrderList();
     showToast("Opening WhatsApp — just press send in the chat");
   });
 
@@ -761,7 +498,7 @@
 </script>
 
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
-  <p>Ye website sirf zaroori cookies use karti hai — aap ki pasand save karne ke liye. Mazeed janiye: <a href="/privacy-policy/">Privacy Policy</a></p>
+  <p>Ye website sirf zaroori cookies use karti hai — aap ki pasand save karne ke liye. Mazeed janiye: <a href="privacy-policy/">Privacy Policy</a></p>
   <button class="btn" id="cookieAccept" type="button">Accept</button>
   <button class="btn ghost" id="cookieDecline" type="button">Decline</button>
 </div>
