@@ -172,8 +172,11 @@
   .step p{color:var(--ink-soft);font-size:.88rem}
 
   /* order area */
-  .order-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:1.4rem;padding:1.5rem 0 2.6rem;align-items:start}
-  @media (max-width:860px){ .order-grid{grid-template-columns:1fr} }
+  .order-panel{max-width:680px;margin:1.5rem auto 2.6rem}
+  .wa-form .order-summary{grid-column:1 / -1;border-top:1px solid var(--line);margin-top:.35rem;padding-top:1.1rem}
+  .wa-form .order-summary h4{font-size:1.15rem;margin-bottom:.7rem}
+  .wa-form .order-summary h4 em{font-style:italic;color:var(--orange)}
+  .wa-form .copy-btn{grid-column:1 / -1}
   .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:1.4rem}
   .panel h3{font-size:1.3rem;margin-bottom:.9rem}
   .panel h3 em{font-style:italic;color:var(--orange)}
@@ -197,12 +200,8 @@
   .d-item .di-rm{border:none;background:none;color:var(--orange-deep);font-size:.82rem;padding:.15rem;min-height:1.8rem}
   .d-empty{color:var(--ink-soft);text-align:center;padding:1.4rem 0}
   .d-total{display:flex;justify-content:space-between;font-family:"Playfair Display",serif;font-size:1.22rem;margin:.6rem 0 .3rem}
-  .d-foot input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:.65rem .9rem;font-family:inherit;font-size:1rem;margin-bottom:.55rem;background:var(--cream)}
-  .d-foot .btn{width:100%}
   .copy-btn{width:100%;margin-top:.5rem;border:1.5px solid rgba(78,52,46,.35);background:transparent;color:var(--choc);border-radius:999px;padding:.65rem;font-weight:600;min-height:2.7rem}
-  .order-fab{position:fixed;right:1rem;bottom:1rem;z-index:80;border:none;border-radius:999px;background:var(--orange);color:#FFF8EC;font-weight:600;font-size:.98rem;padding:.85rem 1.35rem;box-shadow:0 16px 30px -10px rgba(163,67,0,.6);display:none;align-items:center;gap:.5rem;min-height:3.1rem}
-  .order-fab.show{display:inline-flex}
-  .toast{position:fixed;left:50%;bottom:5.2rem;transform:translate(-50%,16px);z-index:120;background:var(--choc);color:#F8EFDB;padding:.65rem 1.2rem;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  .toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,16px);z-index:120;background:var(--choc);color:#F8EFDB;padding:.65rem 1.2rem;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
   footer{background:var(--choc-deep);color:#EBDCBB;padding:2.2rem 0 1.6rem;margin-top:.5rem}
@@ -213,6 +212,14 @@
   footer a:hover{color:var(--gold-soft)}
   .foot-bottom{border-top:1px solid rgba(217,179,106,.3);margin-top:1.6rem;padding-top:1rem;font-size:.86rem;color:rgba(235,220,187,.72);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:space-between}
   @media (prefers-reduced-motion: reduce){ *,*::before,*::after{transition-duration:.01ms !important} html{scroll-behavior:auto} }
+
+  /* cookie consent banner */
+  .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--choc-deep);color:#F8EFDB;padding:.9rem 1rem;display:none;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+  .cookie-banner.show{display:flex}
+  .cookie-banner p{flex:1;min-width:220px;font-size:.9rem;margin:0}
+  .cookie-banner a{color:var(--gold-soft)}
+  .cookie-banner .btn{min-height:2.4rem;padding:.5rem 1.2rem;font-size:.9rem}
+  .cookie-banner .btn.ghost{background:transparent;color:#F8EFDB;border-color:rgba(248,239,219,.5)}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Organization", "name": "Shaandaar Card", "url": "https://shaandaarcard.com/", "logo": "https://shaandaarcard.com/images/asset-57.png", "description": "Shadi cards, Nikkah bid boxes and Umrah Tabarruk gift sets in Lahore, Pakistan — with custom name printing and Cash on Delivery.", "address": {"@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+92-333-3741607"}, "sameAs": ["https://wa.me/923333741607"]}
@@ -429,8 +436,7 @@
     <p>Fill the form — WhatsApp opens with your order already written</p>
   </div>
   <div class="wrap">
-    <div class="order-grid">
-      <div class="panel">
+    <div class="panel order-panel">
         <h3>Order <em>form</em></h3>
         <form class="wa-form" id="leadForm" novalidate>
           <div><label for="lfName">Your Name *</label><input type="text" id="lfName" autocomplete="name" placeholder="e.g. Muhammad Ahmad" /></div>
@@ -450,26 +456,20 @@
           <div><label for="lfDate">Event Date (optional)</label><input type="text" id="lfDate" placeholder="e.g. 25 December 2026" /></div>
           <div class="full"><label for="lfNames">Names to Print (optional)</label><input type="text" id="lfNames" placeholder="e.g. Ali &amp; Fatima — or the baby's / family's name" /></div>
           <div class="full"><label for="lfMsg">Anything Else? (optional)</label><textarea id="lfMsg" placeholder="Colours, design ideas, delivery address…"></textarea></div>
-          <p class="err" id="lfError">Please fill in your name, WhatsApp number and city — then Submit opens your WhatsApp chat.</p>
+          <p class="err" id="lfError">Please fill in your name, WhatsApp number and city — then tap Send Order on WhatsApp.</p>
+          <div class="order-summary">
+            <h4>Your <em>order list</em></h4>
+            <div id="drawerBody"></div>
+            <div class="d-total"><span>Total</span><span id="drawerTotal">Rs. 0</span></div>
+            <p style="font-size:.84rem;color:var(--ink-soft);margin-bottom:.6rem" id="drawerNote">Prices of quote items are confirmed on WhatsApp.</p>
+          </div>
           <button type="submit" class="wa-submit">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.22-.08-.39-.12-.55.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.68.31-.24.25-.93.91-.93 2.27 0 1.36.99 2.67 1.13 2.85.14.19 1.95 2.98 4.73 4.18.66.29 1.18.46 1.58.58.66.21 1.27.18 1.74.11.53-.08 1.62-.66 2.07-1.51.45-.85.45-1.58.31-1.73-.13-.16-.23-.21-.48-.34z"/></svg>
-            Submit &amp; Continue on WhatsApp
+            Send Order on WhatsApp
           </button>
+          <button type="button" class="copy-btn" id="copyOrder">Copy Order</button>
         </form>
         <p class="wa-note">No account, no online payment — Cash on Delivery. Free design proof on WhatsApp before printing; nothing prints without your approval.</p>
-      </div>
-      <div class="panel" id="orderList">
-        <h3>Your <em>order list</em></h3>
-        <div id="drawerBody"></div>
-        <div class="d-foot">
-          <div class="d-total"><span>Total</span><span id="drawerTotal">Rs. 0</span></div>
-          <p style="font-size:.84rem;color:var(--ink-soft);margin-bottom:.6rem" id="drawerNote">Prices of quote items are confirmed on WhatsApp.</p>
-          <input type="text" id="custName" placeholder="Your name (optional)" autocomplete="name" />
-          <input type="text" id="custCity" placeholder="City (optional)" autocomplete="address-level2" />
-          <a class="btn" id="waSend" href="#" target="_blank" rel="noopener">Send Order on WhatsApp</a>
-          <button class="copy-btn" id="copyOrder">Copy Order</button>
-        </div>
-      </div>
     </div>
   </div>
 </main>
@@ -490,13 +490,13 @@
     </div>
     <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(235,220,187,.25);display:flex;flex-wrap:wrap;gap:.35rem 1.2rem"><span style="color:#D9B36A;font-weight:600;font-size:.85rem;letter-spacing:.12em">POPULAR PAGES:</span><a href="/bid-boxes/">Nikkah Bid Boxes</a><a href="/umrah-tabarruk-gift-sets/">Umrah Gift Sets</a><a href="/umrah-tabarruk-price/">Umrah Prices</a><a href="/shadi-cards-lahore/">Shadi Cards Lahore</a><a href="/birth-announcement-boxes/">Birth Announcement</a><a href="/barat-bid-boxes/">Barat Bid Boxes</a><a href="/wholesale-bid-boxes/">Wholesale Bid Boxes</a><a href="/simple-bid-boxes/">Bid Boxes</a><a href="/hajj-umrah-gift-sets/">Hajj & Umrah Sets</a><a href="/guides/nikkah-bid-box-mein-kya-daalte-hain/">Bid Box Guide</a><a href="/about/">About</a><a href="/">Home</a></div>
     <div class="foot-bottom">
+      <span><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms-conditions/">Terms &amp; Conditions</a></span>
       <span>© 2026 Shaandaar Card — Shadi Card • Bid Box • Tabarruk</span>
       <span>Prices in PKR · Single pieces &amp; bulk packs · COD available</span>
     </div>
   </div>
 </footer>
 
-<button class="order-fab" id="orderFab">🧾 View Order — <span id="fabTotal">Rs. 0</span></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -695,38 +695,46 @@
 
   /* ---------- order list ---------- */
   var order = [];
-  var fab = document.getElementById("orderFab");
   var drawerBody = document.getElementById("drawerBody");
   function orderTotal(){ return order.reduce(function(s,i){ return s + (i.price || 0); }, 0); }
   function hasQuote(){ return order.some(function(i){ return i.price === null; }); }
   function renderOrder(){
-    document.getElementById("fabTotal").textContent = fmt(orderTotal()) + (hasQuote() ? " + quotes" : "");
     document.getElementById("drawerTotal").textContent = fmt(orderTotal()) + (hasQuote() ? " + quote items" : "");
-    fab.classList.toggle("show", order.length > 0);
     document.getElementById("drawerNote").style.display = hasQuote() ? "block" : "none";
     if (!order.length){
       drawerBody.innerHTML = '<p class="d-empty">Your order list is empty.<br />Add products from the slideshows above — then send the whole order on WhatsApp in one tap.</p>';
     } else {
       drawerBody.innerHTML = order.map(function(i, ix){
-        return '<div class="d-item"><img src="' + i.img + '" alt="" width="50" height="50" loading="lazy" /><div style="flex:1"><div class="di-name">' + i.name + '</div><div class="di-meta">' + i.detail + '</div><button class="di-rm" data-rm="' + ix + '">Remove</button></div><div class="di-price">' + (i.price === null ? "Quote" : fmt(i.price)) + "</div></div>";
+        return '<div class="d-item"><img src="' + i.img + '" alt="" width="50" height="50" loading="lazy" /><div style="flex:1"><div class="di-name">' + i.name + '</div><div class="di-meta">' + i.detail + '</div><button type="button" class="di-rm" data-rm="' + ix + '">Remove</button></div><div class="di-price">' + (i.price === null ? "Quote" : fmt(i.price)) + "</div></div>";
       }).join("");
     }
-    updateWaLink();
   }
-  function orderText(){
-    var name = document.getElementById("custName").value.trim();
-    var city = document.getElementById("custCity").value.trim();
-    var lines = ["Hello! I would like to order from Shaandaar Card:", ""];
-    order.forEach(function(i, n){ lines.push((n + 1) + ". " + i.name + " — " + i.detail + " — " + (i.price === null ? "Quote please" : fmt(i.price))); });
-    lines.push("", "Total (excluding quote items): " + fmt(orderTotal()));
+  /* One order message, built from the form fields + the order list — used by both Send and Copy. */
+  function buildOrderMessage(){
+    var name = document.getElementById("lfName").value.trim();
+    var phone = document.getElementById("lfPhone").value.trim();
+    var city = document.getElementById("lfCity").value.trim();
+    var qty = document.getElementById("lfQty").value.trim();
+    var date = document.getElementById("lfDate").value.trim();
+    var names = document.getElementById("lfNames").value.trim();
+    var msg = document.getElementById("lfMsg").value.trim();
+    var lines = ["Hello! I want to order from Shaandaar Card.", ""];
     if (name) lines.push("Name: " + name);
+    if (phone) lines.push("My WhatsApp: " + phone);
     if (city) lines.push("City: " + city);
-    lines.push("Please confirm the design proof and delivery time. Thank you!");
+    lines.push("Product: " + document.getElementById("lfProduct").value);
+    if (qty) lines.push("Quantity: " + qty + " pieces");
+    if (date) lines.push("Event date: " + date);
+    if (names) lines.push("Names to print: " + names);
+    if (msg) lines.push("Note: " + msg);
+    if (order.length){
+      lines.push("", "My order list:");
+      order.forEach(function(i, n){ lines.push((n + 1) + ". " + i.name + " — " + i.detail + " — " + (i.price === null ? "Quote please" : fmt(i.price))); });
+      lines.push("Total (excluding quote items): " + fmt(orderTotal()));
+    }
+    lines.push("", "Please confirm the design proof and delivery time. Thank you!");
     return lines.join("\n");
   }
-  function updateWaLink(){ document.getElementById("waSend").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(orderText()); }
-  document.getElementById("custName").addEventListener("input", updateWaLink);
-  document.getElementById("custCity").addEventListener("input", updateWaLink);
   document.addEventListener("click", function(e){
     var mb = e.target.closest("[data-mode]");
     if (mb){
@@ -753,10 +761,9 @@
     var rm = e.target.closest("[data-rm]");
     if (rm){ order.splice(parseInt(rm.getAttribute("data-rm"), 10), 1); renderOrder(); }
   });
-  fab.addEventListener("click", function(){ document.getElementById("orderList").scrollIntoView({ behavior:"smooth", block:"start" }); });
   document.getElementById("copyOrder").addEventListener("click", function(){
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(orderText()).then(function(){ showToast("Order copied — paste it anywhere"); }, function(){ showToast("Copy failed — please use the WhatsApp button"); });
+      navigator.clipboard.writeText(buildOrderMessage()).then(function(){ showToast("Order copied — paste it anywhere"); }, function(){ showToast("Copy failed — please use the WhatsApp button"); });
     } else { showToast("Copy failed — please use the WhatsApp button"); }
   });
   var toastTimer;
@@ -775,22 +782,7 @@
     var err = document.getElementById("lfError");
     if (!name || !phone || !city){ err.classList.add("show"); showToast("Please add your name, WhatsApp number and city"); return; }
     err.classList.remove("show");
-    var lines = ["Hello! I want to order from Shaandaar Card.", "", "Name: " + name, "My WhatsApp: " + phone, "City: " + city, "Product: " + document.getElementById("lfProduct").value];
-    var qty = document.getElementById("lfQty").value.trim();
-    var date = document.getElementById("lfDate").value.trim();
-    var names = document.getElementById("lfNames").value.trim();
-    var msg = document.getElementById("lfMsg").value.trim();
-    if (qty) lines.push("Quantity: " + qty + " pieces");
-    if (date) lines.push("Event date: " + date);
-    if (names) lines.push("Names to print: " + names);
-    if (msg) lines.push("Note: " + msg);
-    if (order.length){
-      lines.push("", "My order list:");
-      order.forEach(function(i, n){ lines.push((n + 1) + ". " + i.name + " — " + i.detail + " — " + (i.price === null ? "Quote please" : fmt(i.price))); });
-      lines.push("Total (excluding quote items): " + fmt(orderTotal()));
-    }
-    lines.push("", "Please confirm the design proof and delivery time. Thank you!");
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(buildOrderMessage()), "_blank", "noopener");
     showToast("Opening WhatsApp — just press send in the chat");
   });
 
@@ -809,6 +801,15 @@
 
   renderOrder();
 })();
+</script>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+  <p>Ye website sirf zaroori cookies use karti hai — aap ki pasand save karne ke liye. Mazeed janiye: <a href="/privacy-policy/">Privacy Policy</a></p>
+  <button class="btn" id="cookieAccept" type="button">Accept</button>
+  <button class="btn ghost" id="cookieDecline" type="button">Decline</button>
+</div>
+<script>
+(function(){try{var k="sc-cookie-consent";if(localStorage.getItem(k))return;var b=document.getElementById("cookieBanner");if(!b)return;b.classList.add("show");var done=function(v){try{localStorage.setItem(k,v)}catch(e){}b.classList.remove("show")};document.getElementById("cookieAccept").addEventListener("click",function(){done("accepted")});document.getElementById("cookieDecline").addEventListener("click",function(){done("declined")});}catch(e){}})();
 </script>
 </body>
 </html>
