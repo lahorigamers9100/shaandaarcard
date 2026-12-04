@@ -117,9 +117,13 @@
 
   /* product card */
   .prod{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;height:100%}
-  .prod .p-img{position:relative;overflow:hidden}
-  .prod .p-img img{height:190px;width:100%;object-fit:cover}
-  @media (max-width:560px){ .prod .p-img img{height:150px} }
+  .prod .p-img{position:relative;overflow:hidden;background:var(--cream);aspect-ratio:4/5}
+  .prod .p-img picture{display:block;width:100%;height:100%}
+  .prod .p-img img{width:100%;height:100%;object-fit:contain;transition:transform .45s ease}
+  .prod:hover .p-img img{transform:scale(1.07)}
+  @media (hover:hover){ .prod button.add-btn{opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s ease,transform .3s ease} .prod:hover button.add-btn,.prod button.add-btn:focus-visible{opacity:1;transform:translateY(0);pointer-events:auto} }
+  @media (hover:none){ .prod button.add-btn{opacity:1;transform:none;pointer-events:auto} }
+  .disc-badge{position:absolute;top:.55rem;right:.55rem;background:#B42318;color:#fff;font-size:.78rem;font-weight:700;padding:.25rem .55rem;border-radius:999px;z-index:2}
   .badge{position:absolute;top:.55rem;left:.55rem;background:var(--orange);color:#FFF6E8;font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.25rem .55rem;border-radius:999px}
   .badge.goldb{background:var(--gold)} .badge.chocb{background:var(--choc)}
   .prod .p-body{padding:.85rem .95rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
