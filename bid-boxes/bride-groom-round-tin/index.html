@@ -218,6 +218,35 @@
   /* item page: full photo, no crop */
   .item-img{border-radius:22px;box-shadow:var(--shadow);width:100%;height:480px;object-fit:contain;background:var(--paper)}
   @media (max-width:860px){ .item-img{height:360px} }
+  /* ===== Imperial glass style (glassmorphism) ===== */
+  :root{--glass-bg:rgba(255,253,244,.58);--glass-bg-soft:rgba(255,253,244,.42);--glass-brd:rgba(255,255,255,.65);--glass-sh:0 10px 32px rgba(78,52,46,.16),inset 0 1px 0 rgba(255,255,255,.55)}
+  .glass{background:var(--glass-bg);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh)}
+  /* product + category cards */
+  .prod{background:var(--glass-bg);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh)}
+  .fronts .prod{background:var(--glass-bg)}
+  .prod .p-img{background:var(--glass-bg-soft)}
+  /* order panel */
+  .panel{background:var(--glass-bg);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh)}
+  /* glass add-to-cart + view buttons (keeps hover-reveal + touch-visible behaviour) */
+  button[data-sc-add],.add-btn,.sc-add,.view-all{background:linear-gradient(135deg,rgba(204,85,0,.85),rgba(78,52,46,.85));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.55);color:#FFF8EC;box-shadow:0 6px 18px rgba(78,52,46,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+  button[data-sc-add]:hover,.add-btn:hover,.sc-add:hover,.view-all:hover{background:linear-gradient(135deg,rgba(204,85,0,.95),rgba(163,67,0,.95))}
+  button.add-btn.added,button.sc-add.added{background:linear-gradient(135deg,rgba(184,134,43,.92),rgba(184,134,43,.92));border-color:rgba(255,255,255,.6)}
+  /* glass quantity stepper */
+  .qty-stepper{display:flex;align-items:stretch;gap:.4rem;background:var(--glass-bg);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border:1px solid var(--glass-brd);border-radius:11px;box-shadow:var(--glass-sh);padding:.3rem}
+  .qty-stepper input[type="number"]{flex:1;min-width:0;width:auto;text-align:center;border:none;background:transparent;padding:.4rem .2rem;-moz-appearance:textfield;appearance:textfield}
+  .qty-stepper input[type="number"]::-webkit-outer-spin-button,.qty-stepper input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .qty-stepper input[type="number"]:focus{outline:none}
+  .qty-btn{flex:none;width:2.6rem;min-height:2.6rem;border-radius:9px;border:1px solid rgba(255,255,255,.6);background:linear-gradient(135deg,rgba(204,85,0,.85),rgba(78,52,46,.85));color:#FFF8EC;font-size:1.25rem;font-weight:700;line-height:1;display:grid;place-items:center;padding:0}
+  .qty-btn:active{transform:scale(.96)}
+  /* slide to confirm order (glass) */
+  .slide-confirm{position:relative;height:3.4rem;border-radius:999px;overflow:hidden;display:flex;align-items:center;grid-column:1 / -1;background:var(--glass-bg);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh);user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+  .slide-confirm .slide-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(37,211,102,.35),rgba(37,211,102,.75));pointer-events:none}
+  .slide-confirm .slide-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--choc);pointer-events:none;font-size:.98rem;z-index:1;padding:0 3.4rem;text-align:center}
+  .slide-confirm .slide-handle{position:absolute;left:4px;top:4px;bottom:4px;width:3rem;border-radius:999px;background:linear-gradient(135deg,rgba(204,85,0,.92),rgba(78,52,46,.92));border:1px solid rgba(255,255,255,.65);box-shadow:0 4px 14px rgba(78,52,46,.35),inset 0 1px 0 rgba(255,255,255,.4);display:grid;place-items:center;color:#FFF8EC;font-size:1.3rem;font-weight:700;z-index:2;cursor:grab;touch-action:none}
+  .slide-confirm .slide-handle:active{cursor:grabbing}
+  .slide-confirm.done{background:linear-gradient(135deg,rgba(37,211,102,.88),rgba(31,190,91,.88));border-color:rgba(255,255,255,.7)}
+  .slide-confirm.done .slide-label{color:#08351A}
+  .slide-confirm.done .slide-handle{background:rgba(255,255,255,.95);color:#1FBE5B}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ki minimum order quantity kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "Sirf 50 pieces. 50-piece pack Rs. 6,000 se shuru hota hai — yani Rs. 120 per piece."}}, {"@type": "Question", "name": "Kya box par hamare naam aur date print ho sakti hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ji haan — dulha-dulhan ke naam aur nikkah ki date har box par print hoti hai. Printing se pehle design proof WhatsApp par bheja jata hai."}}, {"@type": "Question", "name": "Kya Cash on Delivery available hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ji haan — poore Pakistan mein Cash on Delivery available hai. Order WhatsApp par confirm hota hai."}}]}

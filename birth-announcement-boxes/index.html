@@ -216,6 +216,35 @@
   .cookie-banner a{color:var(--gold-soft)}
   .cookie-banner .btn{min-height:2.4rem;padding:.5rem 1.2rem;font-size:.9rem}
   .cookie-banner .btn.ghost{background:transparent;color:#F8EFDB;border-color:rgba(248,239,219,.5)}
+  /* ===== Imperial glass style (glassmorphism) ===== */
+  :root{--glass-bg:rgba(255,253,244,.58);--glass-bg-soft:rgba(255,253,244,.42);--glass-brd:rgba(255,255,255,.65);--glass-sh:0 10px 32px rgba(78,52,46,.16),inset 0 1px 0 rgba(255,255,255,.55)}
+  .glass{background:var(--glass-bg);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh)}
+  /* product + category cards */
+  .prod{background:var(--glass-bg);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh)}
+  .fronts .prod{background:var(--glass-bg)}
+  .prod .p-img{background:var(--glass-bg-soft)}
+  /* order panel */
+  .panel{background:var(--glass-bg);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh)}
+  /* glass add-to-cart + view buttons (keeps hover-reveal + touch-visible behaviour) */
+  button[data-sc-add],.add-btn,.sc-add,.view-all{background:linear-gradient(135deg,rgba(204,85,0,.85),rgba(78,52,46,.85));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.55);color:#FFF8EC;box-shadow:0 6px 18px rgba(78,52,46,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+  button[data-sc-add]:hover,.add-btn:hover,.sc-add:hover,.view-all:hover{background:linear-gradient(135deg,rgba(204,85,0,.95),rgba(163,67,0,.95))}
+  button.add-btn.added,button.sc-add.added{background:linear-gradient(135deg,rgba(184,134,43,.92),rgba(184,134,43,.92));border-color:rgba(255,255,255,.6)}
+  /* glass quantity stepper */
+  .qty-stepper{display:flex;align-items:stretch;gap:.4rem;background:var(--glass-bg);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border:1px solid var(--glass-brd);border-radius:11px;box-shadow:var(--glass-sh);padding:.3rem}
+  .qty-stepper input[type="number"]{flex:1;min-width:0;width:auto;text-align:center;border:none;background:transparent;padding:.4rem .2rem;-moz-appearance:textfield;appearance:textfield}
+  .qty-stepper input[type="number"]::-webkit-outer-spin-button,.qty-stepper input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .qty-stepper input[type="number"]:focus{outline:none}
+  .qty-btn{flex:none;width:2.6rem;min-height:2.6rem;border-radius:9px;border:1px solid rgba(255,255,255,.6);background:linear-gradient(135deg,rgba(204,85,0,.85),rgba(78,52,46,.85));color:#FFF8EC;font-size:1.25rem;font-weight:700;line-height:1;display:grid;place-items:center;padding:0}
+  .qty-btn:active{transform:scale(.96)}
+  /* slide to confirm order (glass) */
+  .slide-confirm{position:relative;height:3.4rem;border-radius:999px;overflow:hidden;display:flex;align-items:center;grid-column:1 / -1;background:var(--glass-bg);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh);user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+  .slide-confirm .slide-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(37,211,102,.35),rgba(37,211,102,.75));pointer-events:none}
+  .slide-confirm .slide-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--choc);pointer-events:none;font-size:.98rem;z-index:1;padding:0 3.4rem;text-align:center}
+  .slide-confirm .slide-handle{position:absolute;left:4px;top:4px;bottom:4px;width:3rem;border-radius:999px;background:linear-gradient(135deg,rgba(204,85,0,.92),rgba(78,52,46,.92));border:1px solid rgba(255,255,255,.65);box-shadow:0 4px 14px rgba(78,52,46,.35),inset 0 1px 0 rgba(255,255,255,.4);display:grid;place-items:center;color:#FFF8EC;font-size:1.3rem;font-weight:700;z-index:2;cursor:grab;touch-action:none}
+  .slide-confirm .slide-handle:active{cursor:grabbing}
+  .slide-confirm.done{background:linear-gradient(135deg,rgba(37,211,102,.88),rgba(31,190,91,.88));border-color:rgba(255,255,255,.7)}
+  .slide-confirm.done .slide-label{color:#08351A}
+  .slide-confirm.done .slide-handle{background:rgba(255,255,255,.95);color:#1FBE5B}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Birth announcement box ki price kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "Baby Girl Announcement Box BB-112: 0.50 kg Rs. 260, 1 kg Rs. 430. Baaki designs ki price WhatsApp par milti hai. Luxury gift bag set alag se hai."}}, {"@type": "Question", "name": "Kya baby ka naam aur birth date print ho sakti hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ji haan — baby ka naam aur birth date har box par print hoti hai."}}, {"@type": "Question", "name": "Boy aur girl ke alag designs hain?", "acceptedAnswer": {"@type": "Answer", "text": "Ji haan — baby boy ke liye neele aur baby girl ke liye gulabi designs hain."}}, {"@type": "Question", "name": "Minimum order kitna hai?", "acceptedAnswer": {"@type": "Answer", "text": "50 pieces ka pack — is se kam quantity par order nahi hota."}}, {"@type": "Question", "name": "Kya Cash on Delivery available hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ji haan — poore Pakistan mein Cash on Delivery available hai. Order WhatsApp par confirm hota hai."}}]}
@@ -371,11 +400,12 @@
               <option>Design from a collection page — Price Confirm Karna Hai</option>
               <option>Something else / Custom design</option>
             </select></div>
-          <div><label for="lfQty">Quantity (pieces)</label><input type="number" id="lfQty" min="1" step="1" placeholder="e.g. 100" /></div>
+          <div><label for="lfQty">Quantity (pieces)</label><div class="qty-stepper"><button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button><input type="number" id="lfQty" min="1" step="1" placeholder="e.g. 100" /><button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button></div></div>
           <div><label for="lfDate">Event Date (optional)</label><input type="text" id="lfDate" placeholder="e.g. 25 December 2026" /></div>
           <div class="full"><label for="lfNames">Names to Print (optional)</label><input type="text" id="lfNames" placeholder="e.g. Ali &amp; Fatima — or the baby's / family's name" /></div>
           <div class="full"><label for="lfMsg">Anything Else? (optional)</label><textarea id="lfMsg" placeholder="Colours, design ideas, delivery address…"></textarea></div>
           <p class="err" id="lfError">Please fill in your name, WhatsApp number and city — then Submit opens your WhatsApp chat.</p>
+          <div class="slide-confirm" id="slideConfirm"><div class="slide-fill"></div><span class="slide-label">Slide to Confirm Order →</span><div class="slide-handle" id="slideHandle" role="slider" aria-label="Slide to confirm order" tabindex="0"><span>→</span></div></div>
           <button type="submit" class="wa-submit">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.22-.08-.39-.12-.55.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.68.31-.24.25-.93.91-.93 2.27 0 1.36.99 2.67 1.13 2.85.14.19 1.95 2.98 4.73 4.18.66.29 1.18.46 1.58.58.66.21 1.27.18 1.74.11.53-.08 1.62-.66 2.07-1.51.45-.85.45-1.58.31-1.73-.13-.16-.23-.21-.48-.34z"/></svg>
             Submit &amp; Continue on WhatsApp
@@ -499,6 +529,87 @@
     showToast("Opening WhatsApp — just press send in the chat");
   });
   updateFab();
+})();
+</script>
+<script>
+/* Imperial glass: qty stepper + slide-to-confirm order */
+(function(){
+  "use strict";
+  /* --- quantity stepper: minus / plus update #lfQty (min 1) --- */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-qty]");
+    if(!b) return;
+    var input = document.getElementById("lfQty");
+    if(!input) return;
+    var v = parseInt(input.value, 10);
+    if(isNaN(v)) v = 0;
+    v += parseInt(b.getAttribute("data-qty"), 10);
+    if(v < 1) v = 1;
+    input.value = v;
+  });
+  /* --- slide to confirm: drag the handle to the end to place the order --- */
+  var form = document.getElementById("leadForm");
+  var slider = document.getElementById("slideConfirm");
+  if(!form || !slider) return;
+  var handle = slider.querySelector(".slide-handle");
+  var fill = slider.querySelector(".slide-fill");
+  var label = slider.querySelector(".slide-label");
+  var err = document.getElementById("lfError");
+  var LABEL_IDLE = "Slide to Confirm Order \u2192";
+  var LABEL_GO = "Release to Confirm \u2713";
+  var LABEL_DONE = "\u2713 Order Sent \u2014 Opening WhatsApp\u2026";
+  var maxX = 0, startClientX = 0, startX = 0, curX = 0, dragging = false, done = false;
+  function measure(){ maxX = Math.max(0, slider.clientWidth - handle.offsetWidth - 8); }
+  function render(){
+    handle.style.transform = "translateX(" + curX + "px)";
+    fill.style.width = (curX + handle.offsetWidth) + "px";
+    label.textContent = (maxX > 0 && curX >= maxX * 0.92) ? LABEL_GO : LABEL_IDLE;
+  }
+  function resetSlider(){
+    done = false; dragging = false; curX = 0;
+    handle.style.transition = "transform .3s ease";
+    fill.style.transition = "width .3s ease";
+    render();
+    slider.classList.remove("done");
+    label.textContent = LABEL_IDLE;
+    setTimeout(function(){ handle.style.transition = ""; fill.style.transition = ""; }, 320);
+  }
+  function completeSlide(){
+    done = true; dragging = false;
+    slider.classList.add("done");
+    label.textContent = LABEL_DONE;
+    fill.style.width = "100%";
+    handle.style.transform = "translateX(" + maxX + "px)";
+    /* exact same order path as the Submit button (validation + WhatsApp open) */
+    if(form.requestSubmit){ form.requestSubmit(); }
+    else { form.dispatchEvent(new Event("submit", {cancelable:true})); }
+    if(err && err.classList.contains("show")){ resetSlider(); return; }
+    setTimeout(resetSlider, 3500);
+  }
+  handle.addEventListener("pointerdown", function(e){
+    if(done) return;
+    e.preventDefault();
+    measure();
+    dragging = true; startClientX = e.clientX; startX = curX;
+    handle.style.transition = ""; fill.style.transition = "";
+  });
+  document.addEventListener("pointermove", function(e){
+    if(!dragging || done) return;
+    curX = Math.max(0, Math.min(maxX, startX + (e.clientX - startClientX)));
+    render();
+  });
+  document.addEventListener("pointerup", function(){
+    if(!dragging || done) return;
+    dragging = false;
+    if(maxX > 0 && curX >= maxX * 0.92){ completeSlide(); } else { resetSlider(); }
+  });
+  document.addEventListener("pointercancel", function(){ if(dragging && !done) resetSlider(); });
+  handle.addEventListener("keydown", function(e){
+    if(done) return;
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); measure(); if(maxX > 0){ curX = maxX; completeSlide(); } }
+  });
+  window.addEventListener("resize", function(){ if(!dragging && !done){ measure(); curX = 0; render(); } });
+  measure();
 })();
 </script>
 </body>
