@@ -1,0 +1,30 @@
+name: Temp Unzip Deploy
+
+on:
+  push:
+    paths:
+      - .github/workflows/temp-unzip-deploy.yml
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download and unzip deploy package
+        run: |
+          curl -fL -o /tmp/shandar-404-fix.zip "https://muse.ai/files/1368468296347851/1445239071026904/v4xuawmsthpuqu4r3hovztpc/shandar-404-fix.zip"
+          unzip -o /tmp/shandar-404-fix.zip -d .
+          rm -f /tmp/shandar-404-fix.zip
+
+      - name: Commit deployed files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add 404.html
+          git commit -m "Deploy 404 fix: root-relative paths" || echo "Nothing to commit"
+          git push
