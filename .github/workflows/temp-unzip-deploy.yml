@@ -1,0 +1,30 @@
+name: Temp Unzip Deploy
+
+on:
+  push:
+    paths:
+      - .github/workflows/temp-unzip-deploy.yml
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download and unzip deploy package
+        run: |
+          curl -fL -o /tmp/shandar-hajj-deploy.zip "https://muse.ai/files/1368468296347851/1683625926640783/oe39jtsqpvuruhobbvrgj9k4/shandar-hajj-deploy.zip"
+          unzip -o /tmp/shandar-hajj-deploy.zip -d .
+          rm -f /tmp/shandar-hajj-deploy.zip
+
+      - name: Commit deployed files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add hajj-umrah-gift-sets/index.html sitemap.xml
+          git commit -m "Deploy Hajj Umrah Gift Sets page and updated sitemap" || echo "Nothing to commit"
+          git push
