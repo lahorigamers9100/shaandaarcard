@@ -1,0 +1,26 @@
+name: Temp Unzip Deploy
+
+on:
+  push:
+    paths:
+      - .github/workflows/temp-unzip-deploy.yml
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unzip deploy zip
+        run: |
+          curl -fL -o /tmp/shandar-wa-number.zip "https://muse.ai/files/1368468296347851/29451126791216701/s4t0ykf9bzzukqa39viohtll/shandar-wa-number.zip"
+          unzip -o /tmp/shandar-wa-number.zip -d .
+          rm -f /tmp/shandar-wa-number.zip
+      - name: Commit deployed files
+        run: |
+          git config user.name "lahorigamers9100"
+          git config user.email "lahorigamers9100@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Deploy WhatsApp number visibility update"
+          git push
